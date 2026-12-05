@@ -2546,8 +2546,10 @@
           });
         });
 
-        document.getElementById('customerInquiryForm').addEventListener('submit', (e) => {
+        document.getElementById('customerInquiryForm').addEventListener('submit', async (e) => {
           e.preventDefault();
+          const submitBtn = e.target.querySelector('button[type="submit"]');
+          const originalBtnText = submitBtn.textContent;
           const name = document.getElementById('inqName').value.trim();
           const phone = document.getElementById('inqPhone').value.trim();
           const side = document.getElementById('inqSide').value;
@@ -2556,19 +2558,55 @@
           const dateCity = document.getElementById('inqDateCity').value.trim();
           const notes = document.getElementById('inqNotes').value.trim();
           const functions = Array.from(document.querySelectorAll('input[name="inqFn"]:checked')).map((el) => el.value);
-          const refId = 'VA-' + String(Date.now()).slice(-6);
+          const refId = 'RP-' + String(Date.now()).slice(-6);
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending Your Request...';
 
           const saved = loadInquiries();
           saved.unshift({ refId, name, phone, side, priceRange, couple, dateCity, functions, notes, createdAt: new Date().toISOString() });
           try { localStorage.setItem(INQUIRY_KEY, JSON.stringify(saved.slice(0, 25))); } catch (_) {}
           renderTeamInquiries();
 
+          let emailSent = false;
+          try {
+            const resp = await fetch('https://formsubmit.co/ajax/artofadvertisement7@gmail.com', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Accept: 'application/json',
+              },
+              body: JSON.stringify({
+                _subject: `Ratna Parinay Inquiry #${refId} (${priceRange.split('—')[0].trim()})`,
+                _template: 'table',
+                Reference_ID: refId,
+                Customer_Name: name,
+                Phone_WhatsApp: phone,
+                Wedding_Side: side,
+                Selected_Price_Range: priceRange,
+                Couple_Names: couple,
+                Wedding_Date_City: dateCity || 'Not specified',
+                Functions: functions.join(', ') || 'Not specified',
+                Custom_Preferences: notes || 'None',
+                Source_URL: window.location.href,
+              }),
+            });
+            const data = await resp.json().catch(() => ({}));
+            emailSent = resp.ok && (data.success === 'true' || data.success === true);
+          } catch (_) {
+            emailSent = false;
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalBtnText;
+          }
+
           document.getElementById('customerInquiryForm').hidden = true;
           document.getElementById('inquiryConfirmBox').hidden = false;
           document.getElementById('confirmHeading').textContent = `Request Received — Reference #${refId}`;
-          document.getElementById('confirmMessage').innerHTML =
-            `Thank you, <strong>${esc(name)}</strong>! Our design team will reach out to <strong>${esc(phone)}</strong> shortly to showcase exclusive card designs in your selected budget (<strong>${esc(priceRange)}</strong>) for <strong>${esc(side)}</strong> and customize everything for <strong>${esc(couple)}</strong>.`;
-          showToast(`Consultation request #${refId} submitted!`);
+          document.getElementById('confirmMessage').innerHTML = emailSent
+            ? `Thank you, <strong>${esc(name)}</strong>! Your inquiry has been emailed to our design team. We will reach out to <strong>${esc(phone)}</strong> shortly to showcase exclusive card designs in your selected budget (<strong>${esc(priceRange)}</strong>) for <strong>${esc(side)}</strong> and customize everything for <strong>${esc(couple)}</strong>.`
+            : `Thank you, <strong>${esc(name)}</strong>! Reference <strong>#${refId}</strong> was saved locally (note: email delivery via FormSubmit requires opening the live GitHub Pages <code>https://</code> site rather than a local file). Our team will assist you for <strong>${esc(priceRange)}</strong>.`;
+          showToast(emailSent ? `Inquiry #${refId} emailed to Ratna Parinay team!` : `Saved locally (#${refId}) — test on live GitHub URL for email.`);
         });
 
         document.getElementById('btnNewInquiry').addEventListener('click', () => {
