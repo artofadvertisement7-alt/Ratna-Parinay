@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://artofadvertisement7-alt.github.io/royal-wedding-invites/sitemap.xml
+Sitemap: https://artofadvertisement7-alt.github.io/Ratna-Parinay/sitemap.xml
