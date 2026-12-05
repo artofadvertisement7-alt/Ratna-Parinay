@@ -1,0 +1,2615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shubh Vivah — Royal Indian Wedding Invitation Studio | Var &amp; Vadhu 3D Book Invites</title>
+  <meta
+    name="description"
+    content="Bespoke 3D Royal Indian Wedding Invitation Studio featuring Var Paksha &amp; Vadhu Paksha hardcover book invitations, molten wax-seal envelopes, and custom suites from ₹100 to ₹11,000."
+  />
+  <meta
+    name="keywords"
+    content="Indian wedding invitation card, digital shubh vivah invite, Var Paksha, Vadhu Paksha, 3D wedding book card, marriage invitation designer"
+  />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Shubh Vivah — Royal Indian Wedding Invitation Studio" />
+  <meta
+    property="og:description"
+    content="Explore our ₹850 Royal 3D Book Showcase for Var &amp; Vadhu sides and book custom wedding invitations from ₹100 to ₹11,000."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --stage-bg-1: #070a14;
+      --stage-bg-2: #121b2d;
+      --cover-bg-1: #070d1f;
+      --cover-bg-2: #0b2624;
+      --curtain-1: #0b1634;
+      --curtain-2: #050a18;
+      --foil: #d4af37;
+      --foil-bright: #f6df8d;
+      --foil-deep: #9b731a;
+      --page-bg: #fcf7ec;
+      --page-ink: #2b1d15;
+      --page-accent: #8a1829;
+      --page-muted: #6c5749;
+      --ui-surface: rgba(12, 15, 25, 0.95);
+      --ui-border: rgba(212, 175, 55, 0.34);
+      --book-w: 420px;
+      --book-h: 590px;
+      --env-w: 458px;
+      --env-h: 628px;
+    }
+
+    body[data-side='vadhu'] {
+      --stage-bg-1: #18050b;
+      --stage-bg-2: #2d0814;
+      --cover-bg-1: #470615;
+      --cover-bg-2: #690d24;
+      --curtain-1: #5c091e;
+      --curtain-2: #2e030d;
+      --foil: #e7c384;
+      --foil-bright: #fae3b4;
+      --foil-deep: #b68a45;
+      --page-bg: #fff5e9;
+      --page-ink: #361720;
+      --page-accent: #740d23;
+      --page-muted: #764c56;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 50% 25%, var(--stage-bg-2), var(--stage-bg-1) 78%);
+      color: #f6efe3;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+
+    /* ---------- AMBIENT PARTICLES CANVAS ---------- */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 45;
+    }
+
+    /* ---------- TIER 4 & 5 CINEMATIC ROYAL VELVET CURTAINS ---------- */
+    .curtain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      display: none;
+      overflow: hidden;
+    }
+    .curtain-overlay.active { display: block; pointer-events: auto; }
+
+    .curtain-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 52%;
+      background:
+        repeating-linear-gradient(90deg, rgba(0,0,0,0.36) 0 18px, rgba(255,255,255,0.04) 18px 34px, rgba(0,0,0,0.22) 34px 52px),
+        linear-gradient(180deg, var(--curtain-1) 0%, var(--curtain-2) 100%);
+      border-bottom: 6px solid var(--foil);
+      box-shadow: inset 0 0 90px rgba(0,0,0,0.7);
+      transition: transform 1.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .curtain-left { left: 0; border-right: 3px solid var(--foil); }
+    .curtain-right { right: 0; border-left: 3px solid var(--foil); }
+
+    .curtain-overlay.parted .curtain-left { transform: translateX(-102%); }
+    .curtain-overlay.parted .curtain-right { transform: translateX(102%); }
+
+    .curtain-sweep {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(246, 223, 141, 0.48), transparent 60%);
+      opacity: 0;
+      transition: opacity 1.1s ease;
+    }
+    .curtain-overlay.parted .curtain-sweep { opacity: 1; }
+    .curtain-overlay.done { opacity: 0; transition: opacity 0.55s ease; pointer-events: none; }
+
+    .curtain-banner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 2;
+      transition: opacity 0.6s ease;
+    }
+    .curtain-overlay.parted .curtain-banner { opacity: 0; }
+    .curtain-banner h2 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(22px, 4vw, 36px);
+      color: var(--foil-bright);
+      letter-spacing: 0.12em;
+      margin: 0 0 8px;
+      text-shadow: 0 4px 18px rgba(0,0,0,0.85);
+    }
+    .curtain-banner p { font-size: 18px; font-style: italic; color: #f9ead2; margin: 0; }
+
+    /* ---------- STUDIO & TEAM CUSTOMIZER BAR ---------- */
+    .studio-shell {
+      position: relative;
+      z-index: 60;
+      background: var(--ui-surface);
+      border-bottom: 1px solid var(--ui-border);
+      backdrop-filter: blur(12px);
+    }
+    body.guest-view .studio-shell { display: none !important; }
+
+    .studio-topbar {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .studio-brand { display: flex; align-items: center; gap: 10px; }
+    .studio-brand-crest {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--foil);
+      display: grid;
+      place-items: center;
+      color: var(--foil-bright);
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 15px;
+    }
+    .studio-brand strong {
+      display: block;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 14px;
+      color: var(--foil-bright);
+      letter-spacing: 0.05em;
+    }
+    .studio-brand span { display: block; font-size: 12px; color: #cbbda6; }
+    .studio-top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .btn-royal {
+      border: 1px solid var(--foil);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(156, 118, 31, 0.34));
+      color: var(--foil-bright);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: 'Playfair Display', serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn-royal:hover {
+      background: linear-gradient(135deg, var(--foil), var(--foil-deep));
+      color: #1c1207;
+    }
+    .btn-royal-solid {
+      background: linear-gradient(135deg, var(--foil-bright), var(--foil));
+      color: #1e1307;
+      border-color: var(--foil-bright);
+    }
+    .btn-xs { padding: 4px 10px; font-size: 11px; }
+
+    .studio-drawer-body {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 18px 18px;
+      border-top: 1px solid rgba(212, 175, 55, 0.18);
+    }
+    .studio-drawer-body[hidden] { display: none; }
+
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr 1.15fr 1.15fr;
+      gap: 12px;
+      padding-top: 14px;
+    }
+
+    .drawer-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drawer-card h3 {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 13.5px;
+      color: var(--foil-bright);
+      letter-spacing: 0.03em;
+    }
+
+    .field-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .field-item { display: flex; flex-direction: column; gap: 3px; }
+    .field-item span { font-size: 11px; color: #cabaa2; font-weight: 600; }
+
+    .field-item input,
+    .field-item select,
+    .field-item textarea {
+      width: 100%;
+      background: rgba(8, 10, 18, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 7px;
+      padding: 6px 8px;
+      color: #fff6e6;
+      font-size: 12.5px;
+    }
+    .field-item input:focus,
+    .field-item select:focus,
+    .field-item textarea:focus {
+      outline: none;
+      border-color: var(--foil-bright);
+    }
+
+    .side-toggle-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .side-btn {
+      padding: 7px 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: rgba(255, 255, 255, 0.03);
+      color: #eadbc3;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .side-btn.active {
+      background: linear-gradient(135deg, var(--foil-bright), var(--foil));
+      color: #1d1206;
+    }
+
+    .tier-badge-locked {
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px dashed rgba(212, 175, 55, 0.45);
+      color: #f2dfb3;
+      font-size: 12.5px;
+      line-height: 1.38;
+    }
+
+    .ceremony-editor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 225px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .ceremony-editor-row {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 8px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .ceremony-editor-row input {
+      background: rgba(8, 10, 18, 0.8);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 5px;
+      padding: 4px 6px;
+      color: #fff6e6;
+      font-size: 12px;
+      width: 100%;
+    }
+    .row-flex { display: flex; gap: 5px; align-items: center; }
+
+    .upload-pill-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .file-btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; }
+
+    .link-output {
+      font-size: 11px;
+      color: #ccbda5;
+      word-break: break-all;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    /* ---------- ROYAL GUEST STAGE ---------- */
+    .stage-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 16px 46px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 20;
+    }
+
+    .stage-hud {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--ui-border);
+      font-size: 13px;
+      color: var(--foil-bright);
+    }
+    .hud-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .perspective-stage {
+      width: 100%;
+      min-height: 660px;
+      perspective: 2200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 12px 0;
+    }
+
+    /* ---------- PROPORTIONED ROYAL ENVELOPE ---------- */
+    .royal-envelope-wrap {
+      width: var(--env-w);
+      height: var(--env-h);
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+    .royal-envelope-wrap.is-hidden {
+      opacity: 0;
+      transform: translateY(70px) scale(0.92);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .env-body {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background: linear-gradient(155deg, var(--cover-bg-1), var(--cover-bg-2));
+      border: 2px solid var(--foil);
+      box-shadow: 0 32px 70px rgba(0, 0, 0, 0.68), inset 0 0 0 8px rgba(212, 175, 55, 0.09);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 26px;
+      text-align: center;
+    }
+
+    /* Silk weave added from ₹850+ */
+    body:not([data-tier='100']) .env-body {
+      background:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 6px),
+        linear-gradient(155deg, var(--cover-bg-1), var(--cover-bg-2));
+    }
+
+    .env-inner-border {
+      position: absolute;
+      inset: 14px;
+      border: 1px solid var(--foil);
+      border-radius: 10px;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .env-flap-triangle {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 240px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(0,0,0,0.3)), linear-gradient(155deg, var(--cover-bg-2), var(--cover-bg-1));
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top: 2px solid var(--foil);
+      transform-origin: top center;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+    }
+    .royal-envelope-wrap.unsealing .env-flap-triangle { transform: rotateX(175deg); }
+
+    .env-header-copy { position: relative; z-index: 4; margin-top: 8px; }
+    .env-header-copy span { display: block; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--foil-bright); }
+    .env-header-copy h2 { margin: 6px 0 2px; font-family: 'Cinzel Decorative', serif; font-size: 24px; color: var(--foil-bright); }
+
+    /* 3D Molten Golden Wax Seal (₹850+) */
+    .wax-seal-trigger {
+      position: relative;
+      z-index: 6;
+      margin-top: 44px;
+      width: 122px;
+      height: 122px;
+      border-radius: 50%;
+      border: 2px solid var(--foil-bright);
+      background: radial-gradient(circle at 32% 28%, #f8e49a 0%, #d4af37 46%, #8c6514 88%, #5e4109 100%);
+      color: #2f1d04;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: sealPulse 2.4s ease-in-out infinite;
+      transition: transform 0.45s ease, opacity 0.45s ease;
+    }
+    .wax-seal-trigger:hover { transform: scale(1.06); }
+    .royal-envelope-wrap.unsealing .wax-seal-trigger { transform: scale(1.3) rotate(18deg); opacity: 0; }
+
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.18), 0 0 28px rgba(212, 175, 55, 0.35), 0 14px 32px rgba(0,0,0,0.65); }
+      50% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0.28), 0 0 48px rgba(246, 223, 141, 0.58), 0 14px 32px rgba(0,0,0,0.65); }
+    }
+
+    .seal-stamp { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 13.5px; line-height: 1.15; }
+    .seal-sub { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 3px; font-weight: 700; }
+
+    .env-bottom-card {
+      position: relative;
+      z-index: 4;
+      width: 88%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(8, 10, 18, 0.5);
+    }
+    .env-bottom-card small { display: block; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--foil); }
+    .env-bottom-card strong { display: block; font-family: 'Great Vibes', cursive; font-size: 27px; color: #fff6e5; font-weight: 400; margin-top: 2px; }
+
+    /* ---------- 3D HARDCOVER ROYAL BOOK ---------- */
+    .book-viewport {
+      width: var(--book-w);
+      height: var(--book-h);
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+    .book-viewport.is-hidden { opacity: 0; transform: scale(0.92); pointer-events: none; position: absolute; }
+    .book-viewport.is-open { transform: translateX(calc(var(--book-w) / 2)); }
+
+    .book-3d-rig {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease-out;
+    }
+
+    .book-base-stack {
+      position: absolute;
+      inset: 0;
+      border-radius: 4px 14px 14px 4px;
+      background: var(--page-bg);
+      box-shadow: 5px 5px 0 #d9cbb3, 0 30px 64px rgba(0, 0, 0, 0.68);
+      border: 2px solid var(--foil);
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    /* Deeper 3D Page-Stack Thickness on ₹4,800, ₹9,500 & ₹11,000 */
+    body[data-tier='4800'] .book-base-stack,
+    body[data-tier='9500'] .book-base-stack,
+    body[data-tier='11000'] .book-base-stack {
+      box-shadow:
+        4px 4px 0 #e5d8c2,
+        8px 8px 0 #cbbba0,
+        12px 12px 0 #b19e7f,
+        0 38px 80px rgba(0, 0, 0, 0.78);
+    }
+
+    .book-cover-leaf {
+      position: absolute;
+      inset: 0;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 1.18s cubic-bezier(0.25, 0.85, 0.28, 1);
+      z-index: 5;
+      cursor: pointer;
+    }
+    .book-viewport.is-open .book-cover-leaf { transform: rotateY(-180deg); cursor: default; }
+
+    .cover-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 4px 14px 14px 4px;
+      overflow: hidden;
+    }
+
+    /* FRONT COVER ESCALATION */
+    .cover-front {
+      background: linear-gradient(155deg, var(--cover-bg-1) 0%, var(--cover-bg-2) 100%);
+      border: 2px solid var(--foil);
+      box-shadow: inset 18px 0 26px rgba(0, 0, 0, 0.55);
+      padding: 24px 26px 22px 34px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    /* Tier 2+ Silk Weave Texture & Inner Rim */
+    body:not([data-tier='100']) .cover-front {
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 5px),
+        repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0 2px, transparent 2px 6px),
+        linear-gradient(155deg, var(--cover-bg-1) 0%, var(--cover-bg-2) 100%);
+      box-shadow: inset 18px 0 26px rgba(0, 0, 0, 0.58), inset 0 0 0 9px rgba(212, 175, 55, 0.1);
+    }
+
+    .book-spine {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 18px;
+      background: linear-gradient(90deg, rgba(0,0,0,0.68), rgba(212,175,55,0.34), rgba(0,0,0,0.48));
+      border-right: 1px dashed var(--foil);
+      z-index: 4;
+    }
+
+    /* Brass Corner Protectors (Tier 2 ₹850+ only — hidden on ₹100) */
+    .brass-corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border: 2.5px solid var(--foil-bright);
+      z-index: 4;
+      pointer-events: none;
+    }
+    body[data-tier='100'] .brass-corner { display: none; }
+    .bc-tl { top: 6px; left: 20px; border-right: none; border-bottom: none; }
+    .bc-tr { top: 6px; right: 6px; border-left: none; border-bottom: none; }
+    .bc-bl { bottom: 6px; left: 20px; border-right: none; border-top: none; }
+    .bc-br { bottom: 6px; right: 6px; border-left: none; border-top: none; }
+
+    /* Animated 24K Gold-Leaf Shimmer (Shown on ₹850 Showcase + ₹9,500 & ₹11,000) */
+    .foil-shimmer-sweep {
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(115deg, transparent 35%, rgba(255, 244, 190, 0.24) 48%, rgba(255, 255, 255, 0.36) 50%, rgba(255, 244, 190, 0.2) 52%, transparent 65%);
+      transform: translateX(-65%);
+      pointer-events: none;
+      z-index: 3;
+      display: none;
+    }
+    body[data-tier='850'] .foil-shimmer-sweep,
+    body[data-tier='9500'] .foil-shimmer-sweep,
+    body[data-tier='11000'] .foil-shimmer-sweep {
+      display: block;
+      animation: goldSweep 4.6s ease-in-out infinite;
+    }
+    @keyframes goldSweep {
+      0%, 35% { transform: translateX(-65%); }
+      70%, 100% { transform: translateX(65%); }
+    }
+
+    .cover-svg-frame, .page-svg-frame {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .cover-svg-frame svg, .page-svg-frame svg { width: 100%; height: 100%; display: block; }
+
+    .cover-content {
+      position: relative;
+      z-index: 4;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cover-mantra { margin: 0; font-size: 12px; letter-spacing: 0.14em; color: var(--foil-bright); font-weight: 600; }
+    .cover-emblem-wrap { width: 86px; height: 86px; display: grid; place-items: center; }
+    .cover-emblem-wrap svg { width: 100%; height: 100%; }
+
+    .cover-title {
+      margin: 0;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 27px;
+      letter-spacing: 0.11em;
+      color: var(--foil-bright);
+      text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    }
+    .cover-subtitle { margin: 2px 0 0; font-style: italic; font-size: 14px; color: #f3e4c7; }
+
+    .cover-couple-names { display: flex; flex-direction: column; align-items: center; gap: 1px; color: #fff6e6; }
+    .cover-couple-names strong { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 600; }
+    .cover-couple-names span { font-family: 'Great Vibes', cursive; font-size: 23px; color: var(--foil-bright); }
+
+    /* Raised 24K Gold Guest Nameplate (₹4,800, ₹9,500, ₹11,000) */
+    .gold-nameplate {
+      width: 94%;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #f6df8d 0%, #d4af37 48%, #a67c1d 100%);
+      color: #241504;
+      border: 1px solid #fff0b8;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+    }
+    .gold-nameplate small { display: block; font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+    .gold-nameplate strong { display: block; font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; }
+
+    .cover-open-prompt {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--foil-bright);
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      background: rgba(0, 0, 0, 0.36);
+    }
+
+    /* ---------- INNER BOOK PAGES ---------- */
+    .cover-back-left-page {
+      transform: rotateY(180deg);
+      background: var(--page-bg);
+      color: var(--page-ink);
+      border: 2px solid var(--foil);
+      border-radius: 14px 4px 4px 14px;
+      box-shadow: inset -18px 0 32px rgba(84, 58, 36, 0.14);
+    }
+
+    .inner-page {
+      height: 100%;
+      width: 100%;
+      position: relative;
+      padding: 24px 26px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      overflow-y: auto;
+    }
+    .inner-page.flip-anim { animation: pageCurl 0.52s ease; }
+    @keyframes pageCurl {
+      0% { opacity: 0.25; transform: rotateY(-12deg) scale(0.98); }
+      100% { opacity: 1; transform: rotateY(0deg) scale(1); }
+    }
+
+    .page-body {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .page-heading {
+      margin: 0;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 15px;
+      color: var(--page-accent);
+      letter-spacing: 0.04em;
+      line-height: 1.24;
+    }
+
+    .page-divider {
+      width: 58%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--foil-deep);
+      font-size: 11px;
+    }
+    .page-divider::before, .page-divider::after {
+      content: ''; flex: 1; height: 1px; background: var(--foil); opacity: 0.7;
+    }
+
+    .page-prose { margin: 0; font-size: 13.4px; line-height: 1.44; color: var(--page-ink); text-align: center; }
+    .drop-cap::first-letter {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--page-accent);
+      float: left;
+      line-height: 0.85;
+      padding-right: 5px;
+      padding-top: 2px;
+    }
+
+    .poetic-quote {
+      margin: 2px 0;
+      padding: 7px 11px;
+      border-left: 2px solid var(--foil);
+      border-right: 2px solid var(--foil);
+      background: rgba(212, 175, 55, 0.08);
+      font-style: italic;
+      font-size: 12.6px;
+      color: var(--page-accent);
+      line-height: 1.38;
+    }
+
+    .personal-salutation {
+      font-family: 'Great Vibes', cursive;
+      font-size: 22px;
+      color: var(--page-accent);
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    /* Personalized Photo Medallions (> ₹1,500 Couple & ₹11,000 Guest) */
+    .portrait-duo-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .portrait-medallion {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .portrait-frame {
+      width: 72px;
+      height: 76px;
+      border-radius: 38px 38px 8px 8px;
+      border: 2px solid var(--foil);
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      background: rgba(212, 175, 55, 0.12);
+    }
+    .portrait-frame.is-circle { width: 68px; height: 68px; border-radius: 50%; }
+    .portrait-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .portrait-medallion small { font-size: 10px; font-weight: 700; color: var(--page-accent); text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* Custom Illustration Banner (₹4,800+) */
+    .royal-illustration-strip {
+      width: 92%;
+      height: 64px;
+      opacity: 0.9;
+    }
+    .royal-illustration-strip svg { width: 100%; height: 100%; }
+
+    .ceremony-list {
+      width: 100%;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      text-align: left;
+    }
+    .ceremony-list li {
+      padding: 5px 9px;
+      border-radius: 6px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      font-size: 12.2px;
+      line-height: 1.3;
+    }
+    .ceremony-list strong { color: var(--page-accent); font-family: 'Playfair Display', serif; }
+
+    .venue-box {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(255, 255, 255, 0.58);
+      font-size: 12.2px;
+    }
+
+    .concierge-box {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--foil);
+      background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(212,175,55,0.04));
+      font-size: 12px;
+      color: var(--page-ink);
+    }
+    .concierge-box strong {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--page-accent);
+      margin-bottom: 2px;
+    }
+
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; width: 100%; }
+    .cd-cell { padding: 5px 4px; border-radius: 6px; border: 1px solid var(--foil); background: rgba(212, 175, 55, 0.1); }
+    .cd-cell strong { display: block; font-family: 'Cinzel Decorative', serif; font-size: 15px; color: var(--page-accent); }
+    .cd-cell small { font-size: 9.5px; text-transform: uppercase; color: var(--page-muted); }
+
+    .btn-page {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--foil-deep);
+      background: linear-gradient(135deg, var(--foil-bright), var(--foil));
+      color: #261604;
+      font-family: 'Playfair Display', serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-page-outline { background: transparent; color: var(--page-accent); border-color: var(--page-accent); }
+
+    .rsvp-card {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--foil);
+      background: rgba(255, 255, 255, 0.68);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+      font-size: 12px;
+    }
+    .rsvp-card input, .rsvp-card select {
+      width: 100%;
+      padding: 5px 8px;
+      border: 1px solid rgba(182, 138, 69, 0.55);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--page-ink);
+      font-size: 12px;
+    }
+
+    .page-footer {
+      font-size: 11px;
+      color: var(--page-muted);
+      line-height: 1.32;
+      border-top: 1px solid rgba(212, 175, 55, 0.35);
+      padding-top: 5px;
+      width: 100%;
+    }
+
+    .stage-bottom-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; z-index: 25; }
+    .mobile-flip-bar { display: none; gap: 8px; }
+
+    /* Showcase Bar + Consultation Form Section */
+    .showcase-switcher {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--ui-border);
+    }
+    .showcase-side-btn {
+      border: none;
+      background: transparent;
+      color: #ebd9be;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-family: 'Playfair Display', serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .showcase-side-btn.active {
+      background: linear-gradient(135deg, var(--foil-bright), var(--foil));
+      color: #211305;
+    }
+
+    .inquiry-section {
+      width: 100%;
+      max-width: 1040px;
+      margin: 26px auto 0;
+      padding: 28px 26px;
+      border-radius: 18px;
+      background: rgba(12, 15, 26, 0.86);
+      border: 1.5px solid var(--ui-border);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
+      text-align: left;
+    }
+    body.guest-view .inquiry-section,
+    body.guest-view .showcase-switcher { display: none !important; }
+
+    .inquiry-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 20px;
+    }
+    .inquiry-head h2 {
+      margin: 0 0 6px;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(20px, 3vw, 28px);
+      color: var(--foil-bright);
+    }
+    .inquiry-head p {
+      margin: 0;
+      font-size: 15.5px;
+      color: #e6d6bc;
+    }
+
+    .tier-cards-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .tier-pick-card {
+      text-align: left;
+      padding: 12px 11px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      background: rgba(255, 255, 255, 0.04);
+      color: #f4ead9;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: all 0.18s ease;
+    }
+    .tier-pick-card:hover { border-color: var(--foil); transform: translateY(-2px); }
+    .tier-pick-card.active {
+      border-color: var(--foil-bright);
+      background: linear-gradient(155deg, rgba(212, 175, 55, 0.22), rgba(156, 118, 31, 0.12));
+      box-shadow: 0 0 0 1px var(--foil-bright);
+    }
+    .tier-pick-card strong { font-family: 'Cinzel Decorative', serif; font-size: 15px; color: var(--foil-bright); }
+    .tier-pick-card span { font-size: 12px; font-weight: 700; color: #fff6e6; }
+    .tier-pick-card small { font-size: 11.5px; color: #cbbba2; line-height: 1.3; }
+    .tier-badge-featured {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--foil);
+      color: #211304;
+      margin-bottom: 2px;
+    }
+
+    .inquiry-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .inquiry-form-grid .full-span { grid-column: 1 / -1; }
+    .fn-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      background: rgba(8, 10, 18, 0.6);
+      font-size: 13px;
+    }
+    .fn-checks label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+
+    .inquiry-confirm-box {
+      padding: 20px;
+      border-radius: 14px;
+      border: 1.5px solid var(--foil);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(11, 38, 36, 0.35));
+      text-align: center;
+    }
+    .inquiry-confirm-box h3 {
+      margin: 0 0 6px;
+      font-family: 'Cinzel Decorative', serif;
+      color: var(--foil-bright);
+      font-size: 21px;
+    }
+    .inquiry-confirm-box p { margin: 0 0 12px; font-size: 15px; color: #f6ead6; }
+
+    /* Guide & FAQ Sections */
+    .guide-section,
+    .faq-section {
+      width: 100%;
+      max-width: 1040px;
+      margin: 22px auto 0;
+      padding: 26px 26px;
+      border-radius: 18px;
+      background: rgba(12, 15, 26, 0.84);
+      border: 1px solid var(--ui-border);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+      text-align: left;
+    }
+    body.guest-view .guide-section,
+    body.guest-view .faq-section { display: none !important; }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .guide-step-card {
+      padding: 16px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .guide-step-num {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--foil-bright);
+    }
+    .guide-step-card h3 {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      color: #fff6e6;
+    }
+    .guide-step-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #d6c7ae;
+      line-height: 1.42;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.26);
+      padding: 13px 16px;
+    }
+    .faq-item summary {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--foil-bright);
+      cursor: pointer;
+    }
+    .faq-item p {
+      margin: 9px 0 0;
+      font-size: 14px;
+      color: #e6d8c0;
+      line-height: 1.48;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px; right: 20px;
+      background: rgba(16, 18, 28, 0.96);
+      border: 1px solid var(--foil);
+      color: var(--foil-bright);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 120;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ---------- RESPONSIVE MOBILE ADAPTATION ---------- */
+    @media (max-width: 1080px) {
+      .drawer-grid { grid-template-columns: 1fr 1fr; }
+      .tier-cards-strip { grid-template-columns: repeat(2, 1fr); }
+      .guide-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 960px) {
+      .drawer-grid { grid-template-columns: 1fr; }
+      .inquiry-form-grid { grid-template-columns: 1fr; }
+      .guide-grid { grid-template-columns: 1fr; }
+      .book-viewport.is-open { transform: none; }
+      .book-viewport.is-open .book-cover-leaf { transform: none; pointer-events: auto; }
+      .book-viewport.is-open .cover-front { display: none; }
+      .book-viewport.is-open .cover-back-left-page { transform: none; border-radius: 12px; }
+      .book-viewport.is-open[data-mobile-face='left'] .book-cover-leaf { z-index: 6; display: block; }
+      .book-viewport.is-open[data-mobile-face='left'] .book-base-stack { z-index: 1; }
+      .book-viewport.is-open[data-mobile-face='right'] .book-cover-leaf { display: none; }
+      .book-viewport.is-open[data-mobile-face='right'] .book-base-stack { z-index: 6; }
+      .mobile-flip-bar { display: flex; }
+    }
+    @media (max-width: 490px) {
+      :root {
+        --book-w: 338px;
+        --book-h: 550px;
+        --env-w: 364px;
+        --env-h: 580px;
+      }
+      .tier-cards-strip { grid-template-columns: 1fr; }
+      .inner-page { padding: 18px 16px 14px; }
+      .cover-title { font-size: 22px; }
+    }
+  </style>
+</head>
+<body data-side="var" data-tier="850">
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Tier 4 & 5 (₹9,500 & ₹11,000) Cinematic Royal Velvet Curtain Reveal -->
+  <div id="curtainOverlay" class="curtain-overlay" aria-hidden="true">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+    <div class="curtain-sweep"></div>
+    <div class="curtain-banner">
+      <h2 id="curtainTitle">॥ श्री गणेशाय नमः ॥</h2>
+      <p id="curtainSub">Presenting a Royal Marriage Keepsake</p>
+    </div>
+  </div>
+
+  <!-- Studio & Team Customizer Bar (Automatically Hidden when ?view=guest) -->
+  <header class="studio-shell">
+    <div class="studio-topbar">
+      <div class="studio-brand">
+        <div class="studio-brand-crest">✦</div>
+        <div>
+          <strong>Royal Indian Wedding Invitation Studio</strong>
+          <span>5-Tier Bespoke Hardcover Book &amp; Proportioned Envelope Studio</span>
+        </div>
+      </div>
+
+      <div class="studio-top-actions">
+        <a href="#inquirySection" class="btn-royal btn-royal-solid">Customize in Your Price Range ↓</a>
+        <a href="#guideSection" class="btn-royal">How to Use</a>
+        <a href="#faqSection" class="btn-royal">FAQ</a>
+        <button type="button" id="btnToggleDrawer" class="btn-royal">⚙ Team Studio Customizer</button>
+        <button type="button" id="btnCopyGuestLink" class="btn-royal">Generate Guest Link</button>
+        <button type="button" id="btnPreviewGuestMode" class="btn-royal">Preview Guest View</button>
+      </div>
+    </div>
+
+    <div class="studio-drawer-body" id="studioDrawerBody" hidden>
+      <div class="drawer-grid">
+        <!-- Col 1: Family Side, Tier & Custom Look -->
+        <div class="drawer-card">
+          <h3>1. Family Side &amp; Price Tier</h3>
+          <div class="side-toggle-row">
+            <button type="button" class="side-btn active" data-side-btn="var">Var Paksha (Groom's Side)</button>
+            <button type="button" class="side-btn" data-side-btn="vadhu">Vadhu Paksha (Bride's Side)</button>
+          </div>
+          <label class="field-item">
+            <span>Price Tier (Team Customizer Mode)</span>
+            <select id="tierSelect">
+              <option value="100">₹100 — Shubh Aarambh (Essential Book)</option>
+              <option value="850" selected>₹850 — Royal Showcase Edition (Var &amp; Vadhu)</option>
+              <option value="4800">₹4,800 — Nawab-e-Khaas (Illustrated + 100 Guests)</option>
+              <option value="9500">₹9,500 — Maharaja Couture (VIP Concierge)</option>
+              <option value="11000">₹11,000 — Samrat Bespoke (Groom + Guest Pics)</option>
+            </select>
+          </label>
+          <div id="customFoilWrap" class="field-grid-2" hidden>
+            <label class="field-item"><span>₹11k Bespoke Foil Accent</span><input type="color" id="customFoilPicker" value="#D4AF37" /></label>
+            <label class="field-item"><span>₹11k Cover Tint</span><input type="color" id="customCoverPicker" value="#070D1F" /></label>
+          </div>
+          <div id="generatedLinkPreview" class="link-output" hidden></div>
+          <div id="teamInquiriesBox" class="link-output" hidden></div>
+        </div>
+
+        <!-- Col 2: Couple, Elders, Venue & Maps -->
+        <div class="drawer-card">
+          <h3>2. Couple, Elders, Venue &amp; Contacts</h3>
+          <div class="field-grid-2">
+            <label class="field-item"><span>Groom Name</span><input type="text" data-field="groomName" /></label>
+            <label class="field-item"><span>Bride Name</span><input type="text" data-field="brideName" /></label>
+          </div>
+          <div class="field-grid-2">
+            <label class="field-item"><span>Host Parents (Mother &amp; Father)</span><input type="text" data-field="hostParents" /></label>
+            <label class="field-item"><span>Other Side Parents</span><input type="text" data-field="otherParents" /></label>
+          </div>
+          <div class="field-grid-2">
+            <label class="field-item"><span>Revered Grandparents</span><input type="text" data-field="grandparents" /></label>
+            <label class="field-item"><span>Family Surname</span><input type="text" data-field="surname" /></label>
+          </div>
+          <div class="field-grid-2">
+            <label class="field-item"><span>Wedding Date &amp; Time</span><input type="datetime-local" data-field="weddingIso" /></label>
+            <label class="field-item"><span>Contact Numbers</span><input type="text" data-field="phones" /></label>
+          </div>
+          <label class="field-item"><span>Venue Name &amp; Full Address</span><input type="text" data-field="venue" /></label>
+          <label class="field-item"><span>Google Maps Link (Optional — auto-fills from venue if blank)</span><input type="text" data-field="mapsLink" placeholder="https://maps.google.com/..." /></label>
+        </div>
+
+        <!-- Col 3: Ceremony Functions & Dates (Haldi, Mehendi, Sangeet, etc.) -->
+        <div class="drawer-card">
+          <div class="row-flex" style="justify-content: space-between;">
+            <h3>3. Functions &amp; Dates (Haldi, Mehendi...)</h3>
+            <button type="button" id="btnAddCeremony" class="btn-royal btn-xs">+ Add Function</button>
+          </div>
+          <div id="ceremonyEditorList" class="ceremony-editor-list"></div>
+        </div>
+
+        <!-- Col 4: Team Guest Inscription & Personalized Pics (> ₹1,500 & ₹11,000) -->
+        <div class="drawer-card">
+          <h3>4. Guest Inscription &amp; Personalized Pics</h3>
+          <div id="guestLockedBox" class="tier-badge-locked" hidden>
+            <strong>Universal Family Edition — Single shareable link (No individual guest names or personalized pics on ₹100 &amp; ₹850 tiers).</strong><br />
+            Upgrade above ₹1,500 (<strong>₹4,800 / ₹9,500 / ₹11,000</strong>) to unlock personalized photos &amp; guest names.
+          </div>
+
+          <div id="guestUnlockedBox" class="drawer-card" style="padding:0; border:none; background:transparent;">
+            <div class="field-grid-2">
+              <label class="field-item"><span>Honorific</span><input type="text" data-field="guestHonorific" placeholder="Shri / Smt. / Dr." /></label>
+              <label class="field-item"><span>Family Suffix</span><input type="text" data-field="guestSuffix" placeholder="&amp; Parivaar" /></label>
+            </div>
+            <label class="field-item"><span>Guest Full Name</span><input type="text" data-field="guestName" /></label>
+
+            <!-- Personalized Couple/Groom Pic (Unlocked > ₹1,500: ₹4,800, ₹9,500, ₹11,000) -->
+            <div class="upload-pill-row">
+              <label class="btn-royal btn-xs file-btn">
+                📷 Upload Groom / Couple Pic (&gt;₹1,500)
+                <input type="file" id="inputCouplePic" accept="image/*" hidden />
+              </label>
+              <button type="button" id="btnClearCouplePic" class="btn-royal btn-xs" hidden>Remove</button>
+            </div>
+
+            <!-- ₹11,000 ONLY: Guest Portrait Upload -->
+            <div id="guestPicUploadWrap" class="upload-pill-row" hidden>
+              <label class="btn-royal btn-royal-solid btn-xs file-btn">
+                👑 Upload Guest Photo (₹11,000 Exclusive)
+                <input type="file" id="inputGuestPic" accept="image/*" hidden />
+              </label>
+              <button type="button" id="btnClearGuestPic" class="btn-royal btn-xs" hidden>Remove</button>
+            </div>
+
+            <!-- ₹9,500 & ₹11,000 VIP Hospitality Note -->
+            <label class="field-item" id="conciergeInputWrap">
+              <span>VIP Hospitality / Stay / Travel Note (₹9,500+)</span>
+              <textarea rows="2" data-field="conciergeNote"></textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 3D Stage -->
+  <main class="stage-container">
+    <div class="stage-hud">
+      <div class="hud-pill" id="hudTierPill">₹850 Showcase Example • Var Paksha (Groom Side)</div>
+
+      <!-- Direct Showcase Side Switcher for Customers -->
+      <div class="showcase-switcher" role="group" aria-label="Switch ₹850 Showcase Side">
+        <button type="button" class="showcase-side-btn active" data-showcase-side="var">Var Paksha • ₹850 Example</button>
+        <button type="button" class="showcase-side-btn" data-showcase-side="vadhu">Vadhu Paksha • ₹850 Example</button>
+      </div>
+
+      <div class="hud-controls">
+        <button type="button" id="btnExitGuestPreview" class="btn-royal" hidden>← Exit Guest Preview</button>
+        <button type="button" id="btnToggleMute" class="btn-royal" hidden>🔊 Chime: On</button>
+      </div>
+    </div>
+
+    <section class="perspective-stage" aria-label="3D Royal Wedding Book Invitation">
+      <!-- Proportioned Royal Envelope (₹850+ uses Molten Wax Seal; ₹100 starts directly on the 1-tap Book Cover) -->
+      <div class="royal-envelope-wrap" id="royalEnvelope">
+        <div class="env-body">
+          <div class="env-inner-border"></div>
+          <div class="env-flap-triangle"></div>
+
+          <div class="env-header-copy">
+            <span id="envMantra">॥ श्री गणेशाय नमः ॥</span>
+            <h2 id="envTitle">SHUBH VIVAH</h2>
+          </div>
+
+          <button type="button" class="wax-seal-trigger" id="btnUnsealEnvelope">
+            <span class="seal-stamp" id="sealStampText">॥ शुभ विवाह ॥</span>
+            <span class="seal-sub" id="sealSubText">Tap Seal to Unveil</span>
+          </button>
+
+          <div class="env-bottom-card">
+            <small id="envBottomLabel">Auspicious Invitation</small>
+            <strong id="envBottomName">Rohan &amp; Ananya</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D HARDCOVER BOOK -->
+      <div class="book-viewport is-hidden" id="royalBook" data-mobile-face="left">
+        <div class="book-3d-rig" id="book3dRig">
+          <!-- RIGHT BASE STACK (RIGHT INNER PAGE) -->
+          <div class="book-base-stack">
+            <div class="inner-page" id="rightInnerPage">
+              <div class="page-svg-frame" id="rightPageSvg"></div>
+              <div class="page-body" id="rightPageBody"></div>
+            </div>
+          </div>
+
+          <!-- HINGED FRONT COVER + LEFT INNER PAGE -->
+          <div class="book-cover-leaf" id="bookCoverLeaf">
+            <div class="cover-face cover-front" id="coverFront">
+              <div class="book-spine"></div>
+              <div class="brass-corner bc-tl"></div>
+              <div class="brass-corner bc-tr"></div>
+              <div class="brass-corner bc-bl"></div>
+              <div class="brass-corner bc-br"></div>
+              <div class="foil-shimmer-sweep"></div>
+              <div class="cover-svg-frame" id="coverSvgFrame"></div>
+
+              <div class="cover-content">
+                <p class="cover-mantra" id="coverMantra"></p>
+                <div class="cover-emblem-wrap" id="coverEmblem"></div>
+                <div>
+                  <h1 class="cover-title" id="coverTitle"></h1>
+                  <p class="cover-subtitle" id="coverSubtitle"></p>
+                </div>
+                <div class="cover-couple-names">
+                  <strong id="coverNamePrimary"></strong>
+                  <span>&amp;</span>
+                  <strong id="coverNameSecondary"></strong>
+                </div>
+                <div class="gold-nameplate" id="coverGoldPlaque" hidden>
+                  <small id="plaquePrefix"></small>
+                  <strong id="plaqueGuest"></strong>
+                </div>
+                <span class="cover-open-prompt" id="coverOpenPrompt">Tap Cover to Open Royal Book ✦</span>
+              </div>
+            </div>
+
+            <div class="cover-face cover-back-left-page">
+              <div class="inner-page" id="leftInnerPage">
+                <div class="page-svg-frame" id="leftPageSvg"></div>
+                <div class="page-body" id="leftPageBody"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile Page Switcher -->
+    <div class="mobile-flip-bar" id="mobileFlipBar" hidden>
+      <button type="button" class="btn-royal" id="btnMobLeftPage">Left Page (Blessings)</button>
+      <button type="button" class="btn-royal" id="btnMobRightPage">Right Page (Ceremonies)</button>
+    </div>
+
+    <!-- Discreet Bottom Controls -->
+    <div class="stage-bottom-bar">
+      <button type="button" class="btn-royal" id="btnToggleBook" hidden>Close Book</button>
+      <button type="button" class="btn-royal" id="btnTurnSpread" hidden>Turn to Ceremonies &amp; RSVP →</button>
+      <button type="button" class="btn-royal btn-royal-solid" id="btnShowerBlessings" hidden>
+        🌸 Shower Blessings (Pushpa &amp; Akshat) • <span id="blessingCounter">0</span>
+      </button>
+      <button type="button" class="btn-royal" id="btnReplayExperience">↺ Replay Experience</button>
+    </div>
+
+    <!-- Customer Price-Range Selection & Design Team Consultation Form -->
+    <section id="inquirySection" class="inquiry-section" aria-label="Choose Price Range and Book Consultation">
+      <div class="inquiry-head">
+        <h2>Book &amp; Customize in Your Preferred Price Range</h2>
+        <p>
+          Loved our <strong>₹850 Var &amp; Vadhu Showcase Example</strong> above? Select your budget below and share your
+          wedding details—our design team will reach out on WhatsApp/Call to showcase exclusive card designs in your
+          chosen price range and customize everything for your family.
+        </p>
+      </div>
+
+      <!-- 5 Price-Range Selector Cards -->
+      <div class="tier-cards-strip" id="inquiryTierStrip">
+        <button type="button" class="tier-pick-card" data-inq-tier="₹100 — Shubh Aarambh (Essential Royal Book)" data-preview-tier="100">
+          <strong>₹100</strong>
+          <span>Shubh Aarambh</span>
+          <small>Classic royal hardcover, single gold border, universal family link.</small>
+        </button>
+
+        <button type="button" class="tier-pick-card active" data-inq-tier="₹850 — Royal Showcase Style (Musical Wax-Seal)" data-preview-tier="850">
+          <span class="tier-badge-featured">Showcase Example</span>
+          <strong>₹850</strong>
+          <span>Rajwada Vaibhav</span>
+          <small>Silk weave, molten wax seal, falling petals &amp; temple chime.</small>
+        </button>
+
+        <button type="button" class="tier-pick-card" data-inq-tier="₹1,500 – ₹4,800 — Nawab-e-Khaas (Couple Pic + 100 Guest Names)" data-preview-tier="4800">
+          <strong>₹4,800</strong>
+          <span>Nawab-e-Khaas</span>
+          <small>Baraat/Doli art, couple photo, 4-page flipbook &amp; 100 guest names.</small>
+        </button>
+
+        <button type="button" class="tier-pick-card" data-inq-tier="₹9,500 — Maharaja Couture (VIP Concierge + Countdown)" data-preview-tier="9500">
+          <strong>₹9,500</strong>
+          <span>Maharaja Couture</span>
+          <small>Velvet curtains, gold shimmer, countdown, hospitality box &amp; unlimited guests.</small>
+        </button>
+
+        <button type="button" class="tier-pick-card" data-inq-tier="₹11,000 — Samrat Bespoke (Groom + Guest Pics + Custom Built)" data-preview-tier="11000">
+          <strong>₹11,000</strong>
+          <span>Samrat Bespoke</span>
+          <small>Top custom from scratch—includes both couple &amp; individual guest photos.</small>
+        </button>
+      </div>
+
+      <!-- Consultation Form -->
+      <form id="customerInquiryForm" class="inquiry-form-grid">
+        <label class="field-item">
+          <span>Your Full Name *</span>
+          <input type="text" id="inqName" required placeholder="e.g., Abhishek Raj" />
+        </label>
+        <label class="field-item">
+          <span>WhatsApp / Phone Number *</span>
+          <input type="text" id="inqPhone" required placeholder="+91 98765 43210" />
+        </label>
+
+        <label class="field-item">
+          <span>Wedding Side *</span>
+          <select id="inqSide">
+            <option value="Var Paksha (Groom's Side)">Var Paksha (Groom's Side)</option>
+            <option value="Vadhu Paksha (Bride's Side)">Vadhu Paksha (Bride's Side)</option>
+            <option value="Both Var &amp; Vadhu Sides">Both Var &amp; Vadhu Sides</option>
+          </select>
+        </label>
+        <label class="field-item">
+          <span>Selected Price Range *</span>
+          <select id="inqPriceRange">
+            <option value="₹100 — Shubh Aarambh (Essential Royal Book)">₹100 — Shubh Aarambh (Essential Royal Book)</option>
+            <option value="₹850 — Royal Showcase Style (Musical Wax-Seal)" selected>₹850 — Royal Showcase Style (Musical Wax-Seal)</option>
+            <option value="₹1,500 – ₹4,800 — Nawab-e-Khaas (Couple Pic + 100 Guest Names)">₹1,500 – ₹4,800 — Nawab-e-Khaas (Couple Pic + 100 Guest Names)</option>
+            <option value="₹9,500 — Maharaja Couture (VIP Concierge + Countdown)">₹9,500 — Maharaja Couture (VIP Concierge + Countdown)</option>
+            <option value="₹11,000 — Samrat Bespoke (Groom + Guest Pics + Custom Built)">₹11,000 — Samrat Bespoke (Groom + Guest Pics + Custom Built)</option>
+          </select>
+        </label>
+
+        <label class="field-item">
+          <span>Groom &amp; Bride Names *</span>
+          <input type="text" id="inqCouple" required placeholder="e.g., Rohan &amp; Ananya" />
+        </label>
+        <label class="field-item">
+          <span>Wedding Date &amp; City</span>
+          <input type="text" id="inqDateCity" placeholder="e.g., 14 Feb 2027 • Udaipur" />
+        </label>
+
+        <div class="field-item full-span">
+          <span>Functions to Include (Haldi, Mehendi, Sangeet, etc.)</span>
+          <div class="fn-checks">
+            <label><input type="checkbox" name="inqFn" value="Ganesh Pujan / Tilak" checked /> Ganesh Pujan / Tilak</label>
+            <label><input type="checkbox" name="inqFn" value="Haldi" checked /> Haldi</label>
+            <label><input type="checkbox" name="inqFn" value="Mehendi" checked /> Mehendi</label>
+            <label><input type="checkbox" name="inqFn" value="Sangeet" checked /> Sangeet</label>
+            <label><input type="checkbox" name="inqFn" value="Baraat / Jaimala" checked /> Baraat / Jaimala</label>
+            <label><input type="checkbox" name="inqFn" value="Shubh Vivah / Pheras" checked /> Shubh Vivah / Pheras</label>
+            <label><input type="checkbox" name="inqFn" value="Reception / Preeti Bhoj" checked /> Reception / Preeti Bhoj</label>
+          </div>
+        </div>
+
+        <label class="field-item full-span">
+          <span>Custom Preferences (Nature/Destination Theme, Couple/Guest Pics, Wording Style, Estimated Guests)</span>
+          <textarea
+            id="inqNotes"
+            rows="3"
+            placeholder="Tell us what you envision—e.g., traditional palace look, Pookie pastel envelope, 150 guest names, or couple + guest photo ideas..."
+          ></textarea>
+        </label>
+
+        <div class="full-span" style="display:flex; justify-content:center; margin-top:4px;">
+          <button type="submit" class="btn-royal btn-royal-solid" style="padding:11px 28px; font-size:14px;">
+            Submit Request — Get Designs in My Price Range ✦
+          </button>
+        </div>
+      </form>
+
+      <div id="inquiryConfirmBox" class="inquiry-confirm-box" hidden>
+        <h3 id="confirmHeading">Request Received — Reference #VA-850</h3>
+        <p id="confirmMessage"></p>
+        <button type="button" id="btnNewInquiry" class="btn-royal">Submit Another Request</button>
+      </div>
+    </section>
+
+    <!-- How to Use Guide Section -->
+    <section id="guideSection" class="guide-section" aria-label="How to Use Guide">
+      <div class="inquiry-head">
+        <h2>How to Experience &amp; Order Your Royal Card</h2>
+        <p>Four simple steps from previewing our ₹850 showcase example to receiving your custom family invitations.</p>
+      </div>
+
+      <div class="guide-grid">
+        <article class="guide-step-card">
+          <span class="guide-step-num">01</span>
+          <h3>Explore Var &amp; Vadhu Showcase</h3>
+          <p>
+            Use the switcher above the card to preview our <strong>₹850 Showcase Example</strong> in both
+            <strong>Var Paksha</strong> (Indigo &amp; Gold) and <strong>Vadhu Paksha</strong> (Crimson &amp; Rose-Gold).
+            Tap the wax seal, open the 3D hardcover book, turn pages, and shower blessings.
+          </p>
+        </article>
+
+        <article class="guide-step-card">
+          <span class="guide-step-num">02</span>
+          <h3>Choose Your Budget Tier</h3>
+          <p>
+            Select the price range that fits your wedding—from <strong>₹100</strong> essentials and
+            <strong>₹850</strong> musical wax-seal suites to <strong>₹4,800</strong>, <strong>₹9,500</strong>, and
+            <strong>₹11,000</strong> full bespoke editions.
+          </p>
+        </article>
+
+        <article class="guide-step-card">
+          <span class="guide-step-num">03</span>
+          <h3>Share Your Functions &amp; Vision</h3>
+          <p>
+            Fill out the consultation form with your couple names, wedding date, functions
+            (<strong>Haldi, Mehendi, Sangeet, Baraat, Vivah</strong>), and photo or theme preferences.
+          </p>
+        </article>
+
+        <article class="guide-step-card">
+          <span class="guide-step-num">04</span>
+          <h3>Team Design &amp; Guest Links</h3>
+          <p>
+            Our design team will reach out on WhatsApp/Call to show designs in your chosen price range, customize every
+            ceremony &amp; photo, and deliver ready-to-share royal guest invitation links.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Frequently Asked Questions Section -->
+    <section id="faqSection" class="faq-section" aria-label="Frequently Asked Questions">
+      <div class="inquiry-head">
+        <h2>Frequently Asked Questions</h2>
+        <p>Clear answers on pricing, Var &amp; Vadhu styles, photo customization, and guest links.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Why is the ₹850 design showcased upfront, and what happens after I submit the form?</summary>
+          <p>
+            The live card above demonstrates the royal look and interactive craftsmanship of our
+            <strong>₹850 Showcase Example</strong> for both Var Paksha and Vadhu Paksha. Once you submit the form with
+            your selected price range (₹100 to ₹11,000), our team personally reaches out to show matching designs in your
+            budget and customize your card accordingly.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>What is the difference between ₹100 / ₹850 and tiers above ₹1,500 (₹4,800, ₹9,500, ₹11,000)?</summary>
+          <p>
+            <strong>₹100 &amp; ₹850</strong> are Universal Family Editions with a single shareable invitation link.
+            Suites <strong>above ₹1,500</strong> unlock individual guest names on the 24K gold cover nameplate,
+            handwritten-style personal salutations, multi-page ceremony &amp; RSVP flipbooks, and couple portrait uploads.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>What is included in the ₹11,000 Samrat Bespoke option?</summary>
+          <p>
+            The <strong>₹11,000 Samrat Bespoke</strong> tier is our top completely customizable service—our team builds
+            your card around your exact colors and traditions, and supports <strong>both</strong> the Groom/Couple
+            portrait <strong>and</strong> individual Guest portraits inside the royal invitation.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can we add separate dates and times for Haldi, Mehendi, Sangeet, and Reception?</summary>
+          <p>
+            Yes! Every tier supports custom ceremony dates and timings—Haldi, Mehendi, Sangeet, Ganesh Pujan, Baraat /
+            Jaimala, Shubh Vivah, and Preeti Bhoj—along with a direct Google Maps venue button.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Do our guests need to install any app to open the invitation?</summary>
+          <p>
+            No app is required. Guests simply tap your WhatsApp link on any phone or computer to open the royal envelope,
+            swing open the 3D hardcover book, view Google Maps directions, and confirm their RSVP.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const DEFAULT_VAR_CEREMONIES = [
+        { name: 'Ganesh Pujan & Haldi', date: '13 Feb 2027', time: '10:30 AM', note: 'At our humble residence' },
+        { name: 'Mehendi & Sangeet', date: '13 Feb 2027', time: '7:00 PM', note: 'Royal Courtyard Lawn' },
+        { name: 'Royal Nikasi & Baraat', date: '14 Feb 2027', time: '5:30 PM', note: '' },
+        { name: 'Shubh Vivah & Saptapadi (Pheras)', date: '14 Feb 2027', time: '7:15 PM', note: '' },
+        { name: 'Preeti Bhoj (Wedding Feast)', date: '14 Feb 2027', time: '8:30 PM onwards', note: '' },
+      ];
+
+      const DEFAULT_VADHU_CEREMONIES = [
+        { name: 'Mehendi & Sangeet Sandhya', date: '13 Feb 2027', time: '4:30 PM', note: '' },
+        { name: 'Mandap Sthapana & Haldi', date: '14 Feb 2027', time: '10:00 AM', note: '' },
+        { name: 'Swagatam Baraat & Jaimala', date: '14 Feb 2027', time: '6:30 PM', note: '' },
+        { name: 'Kanyadaan, Pheras & Preeti Bhoj', date: '14 Feb 2027', time: '7:30 PM onwards', note: '' },
+      ];
+
+      const DEFAULT_STATE = {
+        side: 'var',
+        tier: '850',
+        groomName: 'Rohan',
+        brideName: 'Ananya',
+        hostParents: 'Smt. Meera & Shri Vikram',
+        otherParents: 'Smt. Kavita & Shri Rajesh',
+        grandparents: 'Late Smt. Shanti Devi & Shri Harishankar Ji',
+        surname: 'Rathore',
+        weddingIso: '2027-02-14T19:15',
+        venue: 'The Taj Lake Palace Courtyard, Pichola, Udaipur, Rajasthan',
+        mapsLink: '',
+        phones: '+91 98765 43210 | +91 98290 11223',
+        guestHonorific: 'Shri',
+        guestName: 'Rajeshwar Prasad Sharma',
+        guestSuffix: '& Parivaar',
+        conciergeNote: 'Suite #204 reserved at Hotel Royal Palace; airport pickup arranged for 14th Feb, 10:00 AM.',
+        couplePic: '',
+        guestPic: '',
+        customFoil: '',
+        customCover: '',
+        ceremonies: JSON.parse(JSON.stringify(DEFAULT_VAR_CEREMONIES)),
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const isUrlGuestMode = params.get('view') === 'guest';
+      let state = loadInitialState();
+      let stagePhase = Number(state.tier) >= 850 ? 'envelope' : 'closed';
+      let currentSpread = 1;
+      let isMuted = false;
+      let blessingCount = 0;
+      let rsvpSubmitted = false;
+      let toastTimer = null;
+
+      function loadInitialState() {
+        const s = { ...DEFAULT_STATE, ceremonies: JSON.parse(JSON.stringify(DEFAULT_VAR_CEREMONIES)) };
+        const map = {
+          side: 'side', tier: 'tier', gn: 'groomName', bn: 'brideName',
+          hp: 'hostParents', op: 'otherParents', gp: 'grandparents',
+          sn: 'surname', dt: 'weddingIso', vn: 'venue', ml: 'mapsLink', ph: 'phones',
+          gh: 'guestHonorific', guest: 'guestName', gs: 'guestSuffix', cn: 'conciergeNote',
+          cf: 'customFoil', cc: 'customCover',
+        };
+        Object.entries(map).forEach(([qKey, stateKey]) => {
+          if (params.has(qKey) && params.get(qKey) !== '') s[stateKey] = params.get(qKey);
+        });
+        if (!['var', 'vadhu'].includes(s.side)) s.side = 'var';
+        if (!['100', '850', '4800', '9500', '11000'].includes(String(s.tier))) s.tier = '850';
+        s.tier = String(s.tier);
+        if (s.side === 'vadhu' && !params.has('cer')) {
+          s.ceremonies = JSON.parse(JSON.stringify(DEFAULT_VADHU_CEREMONIES));
+        }
+        if (params.has('cer')) {
+          try {
+            const parsed = JSON.parse(params.get('cer'));
+            if (Array.isArray(parsed) && parsed.length) s.ceremonies = parsed;
+          } catch (_) {}
+        }
+        return s;
+      }
+
+      /* ---------- WEB AUDIO API (TEMPLE BELL + TANPURA + BLESSING CHIME) ---------- */
+      let audioCtx = null;
+      function ensureAudio() {
+        if (isMuted) return null;
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playRoyalChime() {
+        if (Number(state.tier) < 850 || isMuted) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        [523.25, 783.99, 1046.5].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.05);
+          gain.gain.setValueAtTime(0.0001, now + idx * 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.08 / (idx + 1), now + idx * 0.05 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now + idx * 0.05);
+          osc.stop(now + 2.5);
+        });
+
+        [130.81, 196.0, 261.63].forEach((freq) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.028, now + 0.5);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.5);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 3.6);
+        });
+      }
+
+      function playBlessingChime() {
+        if (isMuted) return;
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [587.33, 739.99, 880, 1174.66].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.07);
+          gain.gain.setValueAtTime(0.0001, now + i * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.07, now + i * 0.07 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.07 + 1.1);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now + i * 0.07);
+          osc.stop(now + i * 0.07 + 1.2);
+        });
+      }
+
+      /* ---------- SVG ARTWORK ENGINE (ESCALATES BY TIER) ---------- */
+      function activeFoilColor() {
+        if (state.tier === '11000' && state.customFoil) return state.customFoil;
+        return state.side === 'vadhu' ? '#E7C384' : '#D4AF37';
+      }
+
+      function buildCoverSvg(side, tierNum) {
+        const foil = activeFoilColor();
+        if (tierNum === 100) {
+          // Tier 1 ₹100: Classic single-line gold border frame only
+          return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 590">
+            <rect x="24" y="16" width="380" height="558" rx="6" fill="none" stroke="${foil}" stroke-width="1.4" opacity="0.78"/>
+          </svg>`;
+        }
+        if (side === 'var') {
+          // Tier 2+ Var: Double-layered Mughal Jharokha Arch + Elephants & Marigold Garlands
+          return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 590">
+            <rect x="22" y="14" width="384" height="562" rx="8" fill="none" stroke="${foil}" stroke-width="1.3" opacity="0.65"/>
+            <path d="M34 118 Q34 52 124 48 Q180 44 210 22 Q240 44 296 48 Q386 52 386 118 L386 560 L34 560 Z"
+              fill="none" stroke="${foil}" stroke-width="1.6" opacity="0.82"/>
+            <g stroke="${foil}" fill="none" opacity="0.18" stroke-width="1.2">
+              <path d="M58 492 Q72 466 96 474 Q112 480 110 500 L110 520 L98 520 L98 504 L76 504 L76 520 L64 520 Z"/>
+              <path d="M110 484 Q122 492 116 506" stroke-linecap="round"/>
+              <path d="M362 492 Q348 466 324 474 Q308 480 310 500 L310 520 L322 520 L322 504 L344 504 L344 520 L356 520 Z"/>
+              <path d="M310 484 Q298 492 304 506" stroke-linecap="round"/>
+            </g>
+            <g fill="${foil}" opacity="0.5">
+              <circle cx="48" cy="36" r="5"/><circle cx="60" cy="44" r="3.5"/><circle cx="38" cy="48" r="3.5"/>
+              <circle cx="372" cy="36" r="5"/><circle cx="360" cy="44" r="3.5"/><circle cx="382" cy="48" r="3.5"/>
+            </g>
+          </svg>`;
+        }
+        // Tier 2+ Vadhu: Temple-Lotus Dome Arch + Hanging Toran & Peacock Feather Watermarks
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 590">
+          <rect x="22" y="14" width="384" height="562" rx="10" fill="none" stroke="${foil}" stroke-width="1.3" opacity="0.65"/>
+          <path d="M36 122 Q36 56 128 52 Q184 46 210 22 Q236 46 292 52 Q384 56 384 122 L384 560 L36 560 Z"
+            fill="none" stroke="${foil}" stroke-width="1.6" opacity="0.82"/>
+          <path d="M40 24 Q96 44 152 24 Q210 44 268 24 Q324 44 380 24" fill="none" stroke="${foil}" stroke-width="1.2" opacity="0.6"/>
+          <g stroke="${foil}" fill="none" opacity="0.18" stroke-width="1.2">
+            <ellipse cx="78" cy="494" rx="18" ry="26" transform="rotate(-18 78 494)"/>
+            <circle cx="78" cy="490" r="7"/>
+            <ellipse cx="342" cy="494" rx="18" ry="26" transform="rotate(18 342 494)"/>
+            <circle cx="342" cy="490" r="7"/>
+          </g>
+        </svg>`;
+      }
+
+      function buildInnerPageSvg(side) {
+        const foil = activeFoilColor();
+        const inner = side === 'vadhu' ? '#740D23' : '#8A1829';
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 590">
+          <rect x="12" y="12" width="396" height="566" rx="6" fill="none" stroke="${foil}" stroke-width="1.4" opacity="0.78"/>
+          <rect x="18" y="18" width="384" height="554" rx="4" fill="none" stroke="${inner}" stroke-width="0.7" opacity="0.4"/>
+          <path d="M18 42 Q26 22 44 18 M402 42 Q394 22 376 18 M18 548 Q26 568 44 572 M402 548 Q394 568 376 572"
+            fill="none" stroke="${foil}" stroke-width="1.6" opacity="0.85"/>
+        </svg>`;
+      }
+
+      function buildEmblemSvg(side, tierNum, gName, bName) {
+        const foil = activeFoilColor();
+        if (tierNum >= 9500 || (tierNum === 850 && !isUrlGuestMode)) {
+          const initials = `${(gName || 'R')[0]}✦${(bName || 'A')[0]}`;
+          return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="44" fill="${foil}" fill-opacity="0.12" stroke="${foil}" stroke-width="2"/>
+            <circle cx="50" cy="50" r="36" fill="none" stroke="${foil}" stroke-width="1" stroke-dasharray="3 3"/>
+            <path d="M32 22 L40 12 L50 19 L60 12 L68 22 Z" fill="${foil}"/>
+            <text x="50" y="58" text-anchor="middle" font-family="Cinzel Decorative, serif" font-size="22" font-weight="700" fill="${foil}">${initials}</text>
+          </svg>`;
+        }
+        if (side === 'var') {
+          return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="42" fill="${foil}" fill-opacity="0.1" stroke="${foil}" stroke-width="1.6"/>
+            <path d="M38 24 L50 11 L62 24 Z" fill="${foil}"/>
+            <path d="M32 37 Q17 45 25 59 Q32 51 36 44 M68 37 Q83 45 75 59 Q68 51 64 44" fill="none" stroke="${foil}" stroke-width="2"/>
+            <path d="M36 35 Q50 24 64 35 Q67 51 54 59 Q45 65 49 76 Q52 83 61 78" fill="none" stroke="${foil}" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M46 37 L50 42 L54 37" stroke="${foil}" stroke-width="1.8" fill="none"/>
+          </svg>`;
+        }
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="42" fill="${foil}" fill-opacity="0.1" stroke="${foil}" stroke-width="1.6"/>
+          <path d="M28 34 Q38 18 50 32 Q62 18 72 34" fill="none" stroke="${foil}" stroke-width="2"/>
+          <circle cx="50" cy="27" r="8" fill="${foil}" fill-opacity="0.35" stroke="${foil}" stroke-width="1.5"/>
+          <path d="M36 39 L64 39 L69 58 Q69 78 50 80 Q31 78 31 58 Z" fill="${foil}" fill-opacity="0.22" stroke="${foil}" stroke-width="2"/>
+          <path d="M43 57 H57 M50 50 V64" stroke="${foil}" stroke-width="1.8"/>
+        </svg>`;
+      }
+
+      /* Custom Royal Illustration SVG for ₹4,800, ₹9,500 & ₹11,000 */
+      function buildRoyalIllustrationSvg(side) {
+        const accent = side === 'vadhu' ? '#740D23' : '#8A1829';
+        const foil = activeFoilColor();
+        if (side === 'var') {
+          // Royal Baraat Elephant + Groom-Bride Silhouette under Floral Mandap
+          return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 72">
+            <path d="M30 66 L30 24 Q170 2 310 24 L310 66" fill="none" stroke="${foil}" stroke-width="1.5"/>
+            <path d="M30 26 Q65 40 100 26 Q135 40 170 26 Q205 40 240 26 Q275 40 310 26" fill="none" stroke="${accent}" stroke-width="1.2" opacity="0.65"/>
+            <g fill="${accent}" opacity="0.82">
+              <circle cx="152" cy="34" r="5.5"/><path d="M144 64 L147 41 L157 41 L160 64 Z"/>
+              <circle cx="188" cy="36" r="5"/><path d="M179 64 L183 43 L193 43 L197 64 Z"/>
+              <path d="M157 48 Q170 54 183 48" stroke="${foil}" stroke-width="2" fill="none"/>
+            </g>
+            <g stroke="${foil}" fill="${foil}" fill-opacity="0.2" stroke-width="1.2">
+              <path d="M52 64 L52 46 Q68 38 80 48 L80 64 Z"/>
+              <path d="M288 64 L288 46 Q272 38 260 48 L260 64 Z"/>
+            </g>
+          </svg>`;
+        }
+        // Vadhu: Royal Doli + Bride-Groom Silhouette under Lotus Arch
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 72">
+          <path d="M40 66 Q170 4 300 66" fill="none" stroke="${foil}" stroke-width="1.5"/>
+          <g fill="${accent}" opacity="0.82">
+            <circle cx="154" cy="36" r="5"/><path d="M145 64 L149 43 L159 43 L163 64 Z"/>
+            <circle cx="186" cy="34" r="5.5"/><path d="M178 64 L181 41 L191 41 L194 64 Z"/>
+            <path d="M159 48 Q170 55 181 48" stroke="${foil}" stroke-width="2" fill="none"/>
+          </g>
+          <g stroke="${foil}" fill="${accent}" fill-opacity="0.16" stroke-width="1.2">
+            <line x1="46" y1="54" x2="112" y2="54"/>
+            <path d="M62 54 L66 38 Q79 30 92 38 L96 54 Z"/>
+            <line x1="228" y1="54" x2="294" y2="54"/>
+            <path d="M244 54 L248 38 Q261 30 274 38 L278 54 Z"/>
+          </g>
+        </svg>`;
+      }
+
+      /* ---------- AMBIENT PARTICLES + BLESSINGS ---------- */
+      const canvas = document.getElementById('ambientCanvas');
+      const ctx2d = canvas.getContext('2d');
+      let particles = [];
+      let burstParticles = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      function seedAmbientParticles() {
+        particles = [];
+        if (Number(state.tier) < 850) return;
+        const count = Number(state.tier) >= 9500 ? 50 : 28;
+        for (let i = 0; i < count; i++) {
+          const isPetal = i % 3 === 0;
+          particles.push({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: isPetal ? 0.55 + Math.random() * 0.7 : 0.18 + Math.random() * 0.35,
+            r: isPetal ? 4 + Math.random() * 4 : 1.5 + Math.random() * 2,
+            isPetal,
+            rot: Math.random() * Math.PI * 2,
+            color: isPetal
+              ? (state.side === 'vadhu' ? 'rgba(232, 92, 120, 0.76)' : 'rgba(244, 152, 34, 0.8)')
+              : 'rgba(246, 223, 141, 0.65)',
+          });
+        }
+      }
+
+      function triggerBlessingShower() {
+        blessingCount += 1;
+        document.getElementById('blessingCounter').textContent = blessingCount;
+        playBlessingChime();
+        const cx = window.innerWidth / 2;
+        const cy = window.innerHeight * 0.35;
+        for (let i = 0; i < 68; i++) {
+          const isAkshat = i % 3 === 0;
+          burstParticles.push({
+            x: cx + (Math.random() - 0.5) * 280,
+            y: cy - 80 + (Math.random() - 0.5) * 80,
+            vx: (Math.random() - 0.5) * 4.2,
+            vy: -1.5 + Math.random() * 3.5,
+            r: isAkshat ? 3 : 5.5,
+            isAkshat,
+            alpha: 1,
+            color: isAkshat ? '#fff4d4' : (i % 2 === 0 ? '#f49822' : '#e04f6d'),
+          });
+        }
+        showToast('🌸 Pushpa & Akshat showered with heartfelt blessings!');
+      }
+
+      function animateParticles() {
+        ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          p.x += p.vx + Math.sin(p.y * 0.015) * 0.25;
+          p.y += p.vy;
+          p.rot += 0.02;
+          if (p.y > canvas.height + 15) { p.y = -15; p.x = Math.random() * canvas.width; }
+          ctx2d.save();
+          ctx2d.translate(p.x, p.y);
+          ctx2d.rotate(p.rot);
+          ctx2d.fillStyle = p.color;
+          ctx2d.beginPath();
+          if (p.isPetal) ctx2d.ellipse(0, 0, p.r, p.r * 0.55, 0, 0, Math.PI * 2);
+          else ctx2d.arc(0, 0, p.r, 0, Math.PI * 2);
+          ctx2d.fill();
+          ctx2d.restore();
+        }
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const b = burstParticles[i];
+          b.x += b.vx; b.y += b.vy; b.vy += 0.09; b.alpha -= 0.011;
+          if (b.alpha <= 0) { burstParticles.splice(i, 1); continue; }
+          ctx2d.save();
+          ctx2d.globalAlpha = b.alpha;
+          ctx2d.fillStyle = b.color;
+          ctx2d.beginPath();
+          if (b.isAkshat) ctx2d.ellipse(b.x, b.y, 4, 2, 0.6, 0, Math.PI * 2);
+          else ctx2d.ellipse(b.x, b.y, b.r, b.r * 0.6, b.x * 0.02, 0, Math.PI * 2);
+          ctx2d.fill();
+          ctx2d.restore();
+        }
+        requestAnimationFrame(animateParticles);
+      }
+
+      /* ---------- HELPERS ---------- */
+      function esc(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function hasGuestPersonalization() { return Number(state.tier) > 1500; }
+      function formatGuestFullName() { return [state.guestHonorific, state.guestName, state.guestSuffix].filter(Boolean).join(' ').trim(); }
+
+      function getTierLabel(tier) {
+        return {
+          '100': '₹100 — Shubh Aarambh',
+          '850': '₹850 — Rajwada Vaibhav',
+          '4800': '₹4,800 — Nawab-e-Khaas',
+          '9500': '₹9,500 — Maharaja Couture',
+          '11000': '₹11,000 — Samrat Bespoke',
+        }[tier];
+      }
+
+      /* ---------- CEREMONY FUNCTIONS EDITOR ---------- */
+      function renderCeremonyEditor() {
+        const list = document.getElementById('ceremonyEditorList');
+        list.innerHTML = '';
+        (state.ceremonies || []).forEach((c, idx) => {
+          const row = document.createElement('div');
+          row.className = 'ceremony-editor-row';
+          row.innerHTML = `
+            <div class="row-flex">
+              <input type="text" value="${esc(c.name)}" placeholder="Function Name (e.g. Haldi)" data-ck="name" />
+              <button type="button" class="btn-royal btn-xs" title="Remove">✕</button>
+            </div>
+            <div class="row-flex">
+              <input type="text" value="${esc(c.date)}" placeholder="Date (e.g. 13 Feb 2027)" data-ck="date" />
+              <input type="text" value="${esc(c.time)}" placeholder="Time (e.g. 10:30 AM)" data-ck="time" />
+            </div>
+            <input type="text" value="${esc(c.note || '')}" placeholder="Optional Location / Note" data-ck="note" />`;
+          row.querySelectorAll('input').forEach((inp) => {
+            inp.addEventListener('input', (e) => {
+              state.ceremonies[idx][e.target.dataset.ck] = e.target.value;
+              renderAll();
+            });
+          });
+          row.querySelector('button').addEventListener('click', () => {
+            state.ceremonies.splice(idx, 1);
+            renderCeremonyEditor();
+            renderAll();
+          });
+          list.appendChild(row);
+        });
+      }
+
+      /* ---------- RENDER BOOK, ENVELOPE & INNER SPREADS ---------- */
+      function renderAll() {
+        const tierNum = Number(state.tier);
+        const isVar = state.side === 'var';
+        const isShowcase850 = tierNum === 850 && !isUrlGuestMode;
+        const isInscribed = hasGuestPersonalization(); // Strictly > ₹1,500 (₹4,800, ₹9,500, ₹11,000)
+        const showOpulentSpread = isInscribed || isShowcase850;
+        const showVipShowcase = tierNum >= 9500 || isShowcase850;
+        const isSamrat = tierNum === 11000;
+        const isWax = tierNum >= 850;
+
+        document.body.dataset.side = state.side;
+        document.body.dataset.tier = state.tier;
+
+        // Custom ₹11,000 Color Overrides
+        const rootStyle = document.documentElement.style;
+        if (isSamrat && state.customFoil) rootStyle.setProperty('--foil', state.customFoil);
+        else rootStyle.removeProperty('--foil');
+        if (isSamrat && state.customCover) rootStyle.setProperty('--cover-bg-1', state.customCover);
+        else rootStyle.removeProperty('--cover-bg-1');
+
+        // Studio Drawer Visibility Rules (Strict Tier Gate)
+        document.getElementById('guestLockedBox').hidden = isInscribed;
+        document.getElementById('guestUnlockedBox').hidden = !isInscribed;
+        document.getElementById('conciergeInputWrap').hidden = tierNum < 9500;
+        document.getElementById('guestPicUploadWrap').hidden = !isSamrat;
+        document.getElementById('customFoilWrap').hidden = !isSamrat;
+        document.getElementById('btnClearCouplePic').hidden = !state.couplePic;
+        document.getElementById('btnClearGuestPic').hidden = !state.guestPic;
+
+        document.querySelectorAll('[data-side-btn]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.sideBtn === state.side);
+        });
+        document.querySelectorAll('[data-showcase-side]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.showcaseSide === state.side);
+        });
+        document.getElementById('tierSelect').value = state.tier;
+
+        const guestFull = formatGuestFullName() || 'Shri Rajeshwar Prasad Sharma & Parivaar';
+        const guestMain = [state.guestHonorific, state.guestName].filter(Boolean).join(' ').trim() || 'Shri Rajeshwar Prasad Sharma';
+
+        document.getElementById('hudTierPill').textContent = isShowcase850
+          ? `₹850 Showcase Example • ${isVar ? 'Var Paksha (Groom Side)' : 'Vadhu Paksha (Bride Side)'}`
+          : `${isVar ? 'Var Paksha (Groom Side)' : 'Vadhu Paksha (Bride Side)'} • ${getTierLabel(state.tier)}`;
+        document.getElementById('btnToggleMute').hidden = !isWax;
+        document.getElementById('btnToggleMute').textContent = isMuted ? '🔇 Chime: Off' : '🔊 Chime: On';
+
+        // Envelope (Shown for ₹850+ with Wax Seal)
+        document.getElementById('envMantra').textContent = isVar ? '॥ श्री गणेशाय नमः ॥' : '॥ वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ॥';
+        document.getElementById('envTitle').textContent = isVar ? 'SHUBH VIVAH' : 'SNEHA NIMANTRAN';
+        document.getElementById('envBottomLabel').textContent = isInscribed
+          ? (isVar ? 'Specially Inscribed For' : 'In Loving Honour Of')
+          : (isShowcase850 ? '₹850 Showcase Example' : 'Universal Family Edition');
+        document.getElementById('envBottomName').textContent = isInscribed
+          ? guestFull
+          : (isVar ? `${state.groomName} & ${state.brideName}` : `${state.brideName} & ${state.groomName}`);
+
+        // Front Book Cover
+        document.getElementById('coverSvgFrame').innerHTML = buildCoverSvg(state.side, isShowcase850 ? 9500 : tierNum);
+        document.getElementById('coverEmblem').innerHTML = buildEmblemSvg(state.side, isShowcase850 ? 9500 : tierNum, state.groomName, state.brideName);
+        document.getElementById('coverMantra').textContent = isVar ? '॥ श्री गणेशाय नमः ॥' : '॥ वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ॥';
+        document.getElementById('coverTitle').textContent = isVar ? 'SHUBH VIVAH' : 'SNEHA NIMANTRAN';
+        document.getElementById('coverSubtitle').textContent = isVar
+          ? 'A Sacred Union of Two Souls & Two Families'
+          : 'Two Hearts, One Sacred Journey';
+        document.getElementById('coverNamePrimary').textContent = isVar
+          ? `Chiranjeevi ${state.groomName}`
+          : `Saubhagyakankshini ${state.brideName}`;
+        document.getElementById('coverNameSecondary').textContent = isVar
+          ? `Saubhagyakankshini ${state.brideName}`
+          : `Chiranjeevi ${state.groomName}`;
+
+        const plaque = document.getElementById('coverGoldPlaque');
+        plaque.hidden = !showOpulentSpread;
+        if (showOpulentSpread) {
+          document.getElementById('plaquePrefix').textContent = isInscribed
+            ? (isVar ? 'Specially Inscribed For:' : 'In Loving Honour Of:')
+            : (isVar ? '₹850 Var Paksha Showcase:' : '₹850 Vadhu Paksha Showcase:');
+          document.getElementById('plaqueGuest').textContent = isInscribed ? guestFull : `${state.surname} Family Royal Edition`;
+        }
+
+        document.getElementById('leftPageSvg').innerHTML = buildInnerPageSvg(state.side);
+        document.getElementById('rightPageSvg').innerHTML = buildInnerPageSvg(state.side);
+
+        if (!showOpulentSpread) currentSpread = 1;
+        renderInnerSpreads(isVar, showOpulentSpread, showVipShowcase, isSamrat, guestMain, guestFull, isInscribed);
+
+        const isOpen = stagePhase === 'open';
+        document.getElementById('btnToggleBook').hidden = stagePhase === 'envelope';
+        document.getElementById('btnToggleBook').textContent = isOpen ? 'Close Book' : 'Open Book';
+        document.getElementById('btnTurnSpread').hidden = !(isOpen && showOpulentSpread);
+        document.getElementById('btnTurnSpread').textContent =
+          currentSpread === 1 ? 'Turn to Ceremonies & RSVP →' : '← Back to Blessings & Invitation';
+        document.getElementById('btnShowerBlessings').hidden = !(isOpen && showVipShowcase);
+        document.getElementById('mobileFlipBar').hidden = !isOpen;
+        document.getElementById('btnReplayExperience').hidden = tierNum === 100 && stagePhase === 'closed';
+      }
+
+      function renderInnerSpreads(isVar, showOpulentSpread, showVipShowcase, isSamrat, guestMain, guestFull, isInscribed) {
+        const leftBody = document.getElementById('leftPageBody');
+        const rightBody = document.getElementById('rightPageBody');
+        const mapUrl = state.mapsLink && state.mapsLink.trim()
+          ? state.mapsLink.trim()
+          : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(state.venue)}`;
+
+        // Personalized Pics HTML (> ₹1,500 Couple Pic; ₹11,000 Groom/Couple + Guest Pic)
+        const couplePicHtml = isInscribed && state.couplePic
+          ? `<div class="portrait-medallion"><div class="portrait-frame"><img src="${state.couplePic}" alt="Couple Portrait"/></div><small>${esc(state.groomName)} &amp; ${esc(state.brideName)}</small></div>`
+          : '';
+        const guestPicHtml = isSamrat && state.guestPic
+          ? `<div class="portrait-medallion"><div class="portrait-frame is-circle"><img src="${state.guestPic}" alt="Honored Guest Portrait"/></div><small>${esc(guestMain)}</small></div>`
+          : '';
+        const portraitsRow = (couplePicHtml || guestPicHtml)
+          ? `<div class="portrait-duo-row">${couplePicHtml}${guestPicHtml}</div>`
+          : '';
+
+        const illustrationHtml = showOpulentSpread
+          ? `<div class="royal-illustration-strip">${buildRoyalIllustrationSvg(state.side)}</div>`
+          : '';
+
+        if (currentSpread === 1) {
+          leftBody.innerHTML = isVar
+            ? `
+              <h2 class="page-heading">With Folded Hands &amp; Full Hearts</h2>
+              <div class="page-divider">✦</div>
+              ${isInscribed && state.couplePic ? `<div class="portrait-medallion"><div class="portrait-frame"><img src="${state.couplePic}" alt="Couple"/></div><small>${esc(state.groomName)} &amp; ${esc(state.brideName)}</small></div>` : illustrationHtml}
+              <p class="page-prose drop-cap">
+                Under the boundless grace of the Almighty and the guiding blessings of our revered grandparents,
+                <strong>${esc(state.grandparents)}</strong>, we, <strong>${esc(state.hostParents)}</strong>,
+                humbly invite you to grace the most cherished milestone of our lives.
+              </p>
+              <blockquote class="poetic-quote">
+                “No courtyard is ever illuminated by lamps or silk alone—a celebration becomes truly sacred only when
+                blessed by the footsteps of elders and the warmth of loved ones.”
+              </blockquote>
+              <p class="page-prose">
+                As our beloved son <strong>${esc(state.groomName)}</strong> steps into the sacred bond of marriage with
+                <strong>${esc(state.brideName)}</strong> (beloved daughter of ${esc(state.otherParents)}), we seek no
+                gifts—your gracious presence and heartfelt blessings are the only treasure our home desires.
+              </p>
+              <div class="page-footer">॥ अतिथि देवो भवः ॥ • ${esc(state.surname)} Parivaar</div>`
+            : `
+              <h2 class="page-heading">A Daughter’s New Beginning, A Family’s Prayer</h2>
+              <div class="page-divider">✦</div>
+              ${isInscribed && state.couplePic ? `<div class="portrait-medallion"><div class="portrait-frame"><img src="${state.couplePic}" alt="Couple"/></div><small>${esc(state.brideName)} &amp; ${esc(state.groomName)}</small></div>` : illustrationHtml}
+              <p class="page-prose drop-cap">
+                With the divine grace of Maa Durga and the timeless blessings of our elders,
+                <strong>${esc(state.grandparents)}</strong>, we, <strong>${esc(state.hostParents)}</strong>,
+                bow in humility as we invite you to bless our beloved daughter <strong>${esc(state.brideName)}</strong>
+                as she unites in sacred matrimony with <strong>${esc(state.groomName)}</strong> (beloved son of ${esc(state.otherParents)}).
+              </p>
+              <blockquote class="poetic-quote">
+                “A daughter is the gentle fragrance of a home. As she steps across our threshold to illuminate a new
+                household, we pray for your loving hand of blessing upon her head.”
+              </blockquote>
+              <p class="page-prose">
+                Please grace our humble doors with your family, bless the young couple as they begin their lifelong
+                journey, and share in our joy, gratitude, and emotions.
+              </p>
+              <div class="page-footer">॥ सौभाग्यवती भवः ॥ • ${esc(state.surname)} Parivaar</div>`;
+
+          const greetingHtml = isInscribed
+            ? `<p class="personal-salutation">${isVar ? `Respected ${esc(guestMain)}, our family eagerly awaits the honour of welcoming you.` : `Dearest ${esc(guestMain)}, your presence &amp; blessings will mean the world to ${esc(state.brideName)} and our family.`}</p>`
+            : (showOpulentSpread
+                ? `<p class="personal-salutation">${isVar ? 'Atithi Devo Bhava — You Are Family' : 'With Utmost Humility &amp; Warmth'}</p>`
+                : `<h2 class="page-heading">${isVar ? 'Atithi Devo Bhava — You Are Family' : 'With Utmost Humility &amp; Warmth'}</h2>`);
+
+          const ceremoniesHtml = (state.ceremonies || [])
+            .map((c) => `<li><strong>${esc(c.name)}:</strong> ${esc(c.date)} | ${esc(c.time)}${c.note ? ' — ' + esc(c.note) : ''}</li>`)
+            .join('');
+
+          const conciergeHtml = showVipShowcase
+            ? `<div class="concierge-box"><strong>${isInscribed ? 'VIP Guest Hospitality &amp; Concierge' : '₹850 Showcase Hospitality Highlight'}</strong>${esc(state.conciergeNote)}</div>`
+            : '';
+
+          rightBody.innerHTML = `
+            ${greetingHtml}
+            ${isSamrat && state.guestPic ? guestPicHtml : ''}
+            <div class="page-divider">✦</div>
+            <ul class="ceremony-list">${ceremoniesHtml}</ul>
+            <div class="venue-box">
+              <strong>Venue:</strong> ${esc(state.venue)}<br/>
+              <a href="${mapUrl}" target="_blank" rel="noopener" class="btn-page" style="margin-top:5px;">📍 View Venue on Google Maps</a>
+            </div>
+            ${conciergeHtml}
+            <div class="page-footer">
+              ${isVar ? `With Warmest Regards &amp; Humility: The Entire ${esc(state.surname)} Parivaar<br/>In Your Service:` : `Eagerly Awaiting Your Arrival: ${esc(state.hostParents)} &amp; The ${esc(state.surname)} Family<br/>Hospitality Desk:`}
+              ${esc(state.phones)}
+            </div>`;
+        } else {
+          // SPREAD 2 (PAGES 3–4 FOR SHOWCASE ₹850 & ₹4,800 / ₹9,500 / ₹11,000)
+          const countdownHtml = showVipShowcase
+            ? `<div style="width:100%;">
+                <small style="text-transform:uppercase;letter-spacing:0.1em;color:var(--page-accent);font-weight:700;">Auspicious Muhurat Countdown</small>
+                <div class="countdown-grid">
+                  <div class="cd-cell"><strong id="cdDays">00</strong><small>Days</small></div>
+                  <div class="cd-cell"><strong id="cdHours">00</strong><small>Hours</small></div>
+                  <div class="cd-cell"><strong id="cdMins">00</strong><small>Mins</small></div>
+                  <div class="cd-cell"><strong id="cdSecs">00</strong><small>Secs</small></div>
+                </div>
+              </div>`
+            : '';
+
+          leftBody.innerHTML = `
+            <h2 class="page-heading">Complete Ceremony Muhurat &amp; Venue</h2>
+            <div class="page-divider">✦</div>
+            ${countdownHtml}
+            ${portraitsRow}
+            <div class="venue-box">
+              <strong>Sacred Mandap &amp; Feast Venue</strong><br/>
+              ${esc(state.venue)}<br/><br/>
+              <a href="${mapUrl}" target="_blank" rel="noopener" class="btn-page">📍 Open Google Maps Directions</a>
+            </div>
+            <button type="button" class="btn-page btn-page-outline" id="btnBackToSpread1">← Back to Sacred Blessings</button>
+            <div class="page-footer">Page 3 • ${esc(isInscribed ? guestFull : state.surname + ' Parivaar')}</div>`;
+
+          rightBody.innerHTML = `
+            <h2 class="page-heading">1-Tap Royal RSVP Confirmation</h2>
+            <div class="page-divider">✦</div>
+            <p class="personal-salutation">${isInscribed ? `Warmest Welcome, ${esc(guestMain)}` : 'We Look Forward to Your Blessings'}</p>
+            ${showVipShowcase ? `<div class="concierge-box"><strong>Hospitality &amp; Stay Arrangement</strong>${esc(state.conciergeNote)}</div>` : ''}
+            <form class="rsvp-card" id="rsvpForm">
+              <label><strong>Guest Name:</strong><input type="text" id="rsvpGuestInput" value="${esc(isInscribed ? guestFull : 'Honored Family Guest')}" required /></label>
+              <label><strong>Attendance:</strong>
+                <select id="rsvpStatusSelect">
+                  <option value="Joyfully Attending">Joyfully Attending with Blessings</option>
+                  <option value="Attending Ceremonies Only">Attending Main Ceremony</option>
+                  <option value="Sending Heartfelt Blessings">Sending Blessings From Afar</option>
+                </select>
+              </label>
+              <button type="submit" class="btn-page">${rsvpSubmitted ? '✓ RSVP Confirmed — Thank You!' : 'Confirm Royal RSVP ✦'}</button>
+            </form>
+            <div class="page-footer">Page 4 • In Your Service: ${esc(state.phones)}</div>`;
+
+          document.getElementById('btnBackToSpread1')?.addEventListener('click', () => flipSpread(1));
+          document.getElementById('rsvpForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            rsvpSubmitted = true;
+            playBlessingChime();
+            showToast(`Thank you! RSVP recorded for ${document.getElementById('rsvpGuestInput').value}`);
+            renderInnerSpreads(isVar, showOpulentSpread, showVipShowcase, isSamrat, guestMain, guestFull, isInscribed);
+          });
+          if (showVipShowcase) updateCountdown();
+        }
+      }
+
+      /* ---------- STAGE TRANSITIONS ---------- */
+      function setStagePhase(phase) {
+        stagePhase = phase;
+        const env = document.getElementById('royalEnvelope');
+        const book = document.getElementById('royalBook');
+
+        if (phase === 'envelope' && Number(state.tier) >= 850) {
+          env.classList.remove('is-hidden', 'unsealing');
+          book.classList.add('is-hidden');
+          book.classList.remove('is-open');
+        } else if (phase === 'closed' || (phase === 'envelope' && Number(state.tier) === 100)) {
+          stagePhase = 'closed';
+          env.classList.add('is-hidden');
+          book.classList.remove('is-hidden', 'is-open');
+        } else {
+          env.classList.add('is-hidden');
+          book.classList.remove('is-hidden');
+          requestAnimationFrame(() => book.classList.add('is-open'));
+        }
+        renderAll();
+      }
+
+      function handleUnseal() {
+        const env = document.getElementById('royalEnvelope');
+        env.classList.add('unsealing');
+        playRoyalChime();
+        setTimeout(() => setStagePhase('closed'), 760);
+      }
+
+      function flipSpread(target) {
+        currentSpread = target;
+        const l = document.getElementById('leftInnerPage');
+        const r = document.getElementById('rightInnerPage');
+        l.classList.remove('flip-anim');
+        r.classList.remove('flip-anim');
+        void r.offsetWidth;
+        l.classList.add('flip-anim');
+        r.classList.add('flip-anim');
+        renderAll();
+      }
+
+      function runCurtainRevealIfVip() {
+        const overlay = document.getElementById('curtainOverlay');
+        const allowCurtain = Number(state.tier) >= 9500 || (state.tier === '850' && !isUrlGuestMode);
+        if (!allowCurtain) {
+          overlay.classList.remove('active', 'parted', 'done');
+          return;
+        }
+        document.getElementById('curtainTitle').textContent =
+          state.side === 'var' ? '॥ श्री गणेशाय नमः ॥' : '॥ वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ॥';
+        document.getElementById('curtainSub').textContent = hasGuestPersonalization()
+          ? `A Royal Keepsake For ${formatGuestFullName()}`
+          : `₹850 Showcase Example • ${state.side === 'var' ? 'Var Paksha' : 'Vadhu Paksha'}`;
+        overlay.classList.remove('parted', 'done');
+        overlay.classList.add('active');
+        setTimeout(() => overlay.classList.add('parted'), 650);
+        setTimeout(() => overlay.classList.add('done'), 2200);
+        setTimeout(() => overlay.classList.remove('active', 'parted', 'done'), 2850);
+      }
+
+      function updateCountdown() {
+        const dEl = document.getElementById('cdDays');
+        if (!dEl) return;
+        const target = new Date(state.weddingIso || '2027-02-14T19:15').getTime();
+        const diff = Math.max(0, target - Date.now());
+        dEl.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        document.getElementById('cdHours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+        document.getElementById('cdMins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        document.getElementById('cdSecs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      }
+      setInterval(updateCountdown, 1000);
+
+      /* 3D Parallax Tilt (Showcase ₹850 + ₹4,800, ₹9,500, ₹11,000) */
+      document.querySelector('.perspective-stage').addEventListener('mousemove', (e) => {
+        const allowTilt = Number(state.tier) >= 4800 || (state.tier === '850' && !isUrlGuestMode);
+        if (!allowTilt || window.innerWidth <= 960) return;
+        const rig = document.getElementById('book3dRig');
+        const rect = e.currentTarget.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 6;
+        const ny = ((e.clientY - rect.top) / rect.height - 0.5) * -5;
+        rig.style.transform = `rotateX(${ny.toFixed(2)}deg) rotateY(${nx.toFixed(2)}deg)`;
+      });
+      document.querySelector('.perspective-stage').addEventListener('mouseleave', () => {
+        document.getElementById('book3dRig').style.transform = '';
+      });
+
+      /* ---------- SAVED INQUIRIES (TEAM LOG) ---------- */
+      const INQUIRY_KEY = 'vivah_inquiries_v1';
+      function loadInquiries() {
+        try { return JSON.parse(localStorage.getItem(INQUIRY_KEY) || '[]'); } catch (_) { return []; }
+      }
+      function renderTeamInquiries() {
+        const box = document.getElementById('teamInquiriesBox');
+        const list = loadInquiries();
+        if (!list.length) { box.hidden = true; return; }
+        box.hidden = false;
+        box.innerHTML = `<strong>Recent Customer Inquiries (${list.length}):</strong><br/>` +
+          list.slice(0, 3).map((x) => `• ${esc(x.refId)} — ${esc(x.name)} (${esc(x.phone)}) • ${esc(x.priceRange.split('—')[0].trim())}`).join('<br/>');
+      }
+
+      /* ---------- URL GUEST LINK GENERATOR ---------- */
+      function buildGuestUrl() {
+        const url = new URL(window.location.href.split('?')[0]);
+        const q = url.searchParams;
+        q.set('view', 'guest');
+        q.set('side', state.side);
+        q.set('tier', state.tier);
+        q.set('gn', state.groomName);
+        q.set('bn', state.brideName);
+        q.set('hp', state.hostParents);
+        q.set('op', state.otherParents);
+        q.set('gp', state.grandparents);
+        q.set('sn', state.surname);
+        q.set('dt', state.weddingIso);
+        q.set('vn', state.venue);
+        if (state.mapsLink) q.set('ml', state.mapsLink);
+        q.set('ph', state.phones);
+        q.set('cer', JSON.stringify(state.ceremonies));
+        if (hasGuestPersonalization()) {
+          q.set('gh', state.guestHonorific);
+          q.set('guest', state.guestName);
+          q.set('gs', state.guestSuffix);
+          if (Number(state.tier) >= 9500) q.set('cn', state.conciergeNote);
+          if (state.tier === '11000' && state.customFoil) q.set('cf', state.customFoil);
+          if (state.tier === '11000' && state.customCover) q.set('cc', state.customCover);
+        }
+        return url.toString();
+      }
+
+      /* ---------- BIND CONTROLS ---------- */
+      function bindUi() {
+        const drawerBody = document.getElementById('studioDrawerBody');
+        document.getElementById('btnToggleDrawer').addEventListener('click', (e) => {
+          drawerBody.hidden = !drawerBody.hidden;
+          e.target.textContent = drawerBody.hidden ? '⚙ Team Studio Customizer' : '▼ Hide Studio Customizer';
+        });
+
+        const switchSide = (newSide) => {
+          state.side = newSide;
+          state.ceremonies = JSON.parse(JSON.stringify(newSide === 'vadhu' ? DEFAULT_VADHU_CEREMONIES : DEFAULT_VAR_CEREMONIES));
+          const inqSideSel = document.getElementById('inqSide');
+          if (inqSideSel) {
+            inqSideSel.value = newSide === 'vadhu' ? "Vadhu Paksha (Bride's Side)" : "Var Paksha (Groom's Side)";
+          }
+          renderCeremonyEditor();
+          seedAmbientParticles();
+          renderAll();
+        };
+
+        document.querySelectorAll('[data-side-btn]').forEach((btn) => {
+          btn.addEventListener('click', () => switchSide(btn.dataset.sideBtn));
+        });
+
+        // Direct ₹850 Showcase Side Switcher
+        document.querySelectorAll('[data-showcase-side]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.tier = '850';
+            switchSide(btn.dataset.showcaseSide);
+            showToast(`Showing ₹850 Showcase Example for ${btn.dataset.showcaseSide === 'var' ? 'Var Paksha (Groom Side)' : 'Vadhu Paksha (Bride Side)'}`);
+          });
+        });
+
+        document.getElementById('tierSelect').addEventListener('change', (e) => {
+          state.tier = e.target.value;
+          seedAmbientParticles();
+          setStagePhase(Number(state.tier) >= 850 ? 'envelope' : 'closed');
+          if (Number(state.tier) >= 9500) runCurtainRevealIfVip();
+        });
+
+        document.querySelectorAll('[data-field]').forEach((inp) => {
+          inp.value = state[inp.dataset.field] ?? '';
+          inp.addEventListener('input', () => {
+            state[inp.dataset.field] = inp.value;
+            renderAll();
+          });
+        });
+
+        document.getElementById('customFoilPicker').addEventListener('input', (e) => { state.customFoil = e.target.value; renderAll(); });
+        document.getElementById('customCoverPicker').addEventListener('input', (e) => { state.customCover = e.target.value; renderAll(); });
+
+        document.getElementById('btnAddCeremony').addEventListener('click', () => {
+          state.ceremonies.push({ name: 'Haldi / Tilak Ceremony', date: '13 Feb 2027', time: '11:00 AM', note: '' });
+          renderCeremonyEditor();
+          renderAll();
+        });
+
+        // Photo uploads (> ₹1,500 Couple & ₹11,000 Guest)
+        const handlePhotoUpload = (inputId, key, label) => {
+          document.getElementById(inputId).addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => { state[key] = reader.result; renderAll(); showToast(`${label} added!`); };
+            reader.readAsDataURL(file);
+            e.target.value = '';
+          });
+        };
+        handlePhotoUpload('inputCouplePic', 'couplePic', 'Groom / Couple portrait');
+        handlePhotoUpload('inputGuestPic', 'guestPic', 'Honored Guest portrait');
+        document.getElementById('btnClearCouplePic').addEventListener('click', () => { state.couplePic = ''; renderAll(); });
+        document.getElementById('btnClearGuestPic').addEventListener('click', () => { state.guestPic = ''; renderAll(); });
+
+        document.getElementById('btnCopyGuestLink').addEventListener('click', async () => {
+          const link = buildGuestUrl();
+          drawerBody.hidden = false;
+          document.getElementById('btnToggleDrawer').textContent = '▼ Hide Studio Customizer';
+          const out = document.getElementById('generatedLinkPreview');
+          out.hidden = false;
+          out.textContent = link;
+          try {
+            await navigator.clipboard.writeText(link);
+            showToast('Personalized guest link copied to clipboard!');
+          } catch (_) {
+            showToast('Guest link generated in Team Customizer!');
+          }
+        });
+
+        document.getElementById('btnPreviewGuestMode').addEventListener('click', () => {
+          document.body.classList.add('guest-view');
+          document.getElementById('btnExitGuestPreview').hidden = false;
+          setStagePhase(Number(state.tier) >= 850 ? 'envelope' : 'closed');
+          if (Number(state.tier) >= 9500) runCurtainRevealIfVip();
+        });
+        document.getElementById('btnExitGuestPreview').addEventListener('click', () => {
+          document.body.classList.remove('guest-view');
+          document.getElementById('btnExitGuestPreview').hidden = true;
+        });
+
+        // 5 Price Range Cards + Consultation Form
+        document.querySelectorAll('.tier-pick-card').forEach((cardBtn) => {
+          cardBtn.addEventListener('click', () => {
+            document.querySelectorAll('.tier-pick-card').forEach((c) => c.classList.remove('active'));
+            cardBtn.classList.add('active');
+            document.getElementById('inqPriceRange').value = cardBtn.dataset.inqTier;
+            showToast(`Selected price range: ${cardBtn.dataset.inqTier.split('—')[0].trim()}`);
+          });
+        });
+
+        document.getElementById('inqPriceRange').addEventListener('change', (e) => {
+          document.querySelectorAll('.tier-pick-card').forEach((c) => {
+            c.classList.toggle('active', c.dataset.inqTier === e.target.value);
+          });
+        });
+
+        document.getElementById('customerInquiryForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('inqName').value.trim();
+          const phone = document.getElementById('inqPhone').value.trim();
+          const side = document.getElementById('inqSide').value;
+          const priceRange = document.getElementById('inqPriceRange').value;
+          const couple = document.getElementById('inqCouple').value.trim();
+          const dateCity = document.getElementById('inqDateCity').value.trim();
+          const notes = document.getElementById('inqNotes').value.trim();
+          const functions = Array.from(document.querySelectorAll('input[name="inqFn"]:checked')).map((el) => el.value);
+          const refId = 'VA-' + String(Date.now()).slice(-6);
+
+          const saved = loadInquiries();
+          saved.unshift({ refId, name, phone, side, priceRange, couple, dateCity, functions, notes, createdAt: new Date().toISOString() });
+          try { localStorage.setItem(INQUIRY_KEY, JSON.stringify(saved.slice(0, 25))); } catch (_) {}
+          renderTeamInquiries();
+
+          document.getElementById('customerInquiryForm').hidden = true;
+          document.getElementById('inquiryConfirmBox').hidden = false;
+          document.getElementById('confirmHeading').textContent = `Request Received — Reference #${refId}`;
+          document.getElementById('confirmMessage').innerHTML =
+            `Thank you, <strong>${esc(name)}</strong>! Our design team will reach out to <strong>${esc(phone)}</strong> shortly to showcase exclusive card designs in your selected budget (<strong>${esc(priceRange)}</strong>) for <strong>${esc(side)}</strong> and customize everything for <strong>${esc(couple)}</strong>.`;
+          showToast(`Consultation request #${refId} submitted!`);
+        });
+
+        document.getElementById('btnNewInquiry').addEventListener('click', () => {
+          document.getElementById('customerInquiryForm').reset();
+          document.getElementById('customerInquiryForm').hidden = false;
+          document.getElementById('inquiryConfirmBox').hidden = true;
+        });
+
+        document.getElementById('btnUnsealEnvelope').addEventListener('click', handleUnseal);
+        document.getElementById('coverFront').addEventListener('click', () => {
+          playRoyalChime();
+          setStagePhase('open');
+        });
+        document.getElementById('btnToggleBook').addEventListener('click', () => {
+          setStagePhase(stagePhase === 'open' ? 'closed' : 'open');
+        });
+        document.getElementById('btnTurnSpread').addEventListener('click', () => flipSpread(currentSpread === 1 ? 2 : 1));
+        document.getElementById('btnReplayExperience').addEventListener('click', () => {
+          currentSpread = 1;
+          setStagePhase(Number(state.tier) >= 850 ? 'envelope' : 'closed');
+          runCurtainRevealIfVip();
+        });
+
+        document.getElementById('btnMobLeftPage').addEventListener('click', () => { document.getElementById('royalBook').dataset.mobileFace = 'left'; });
+        document.getElementById('btnMobRightPage').addEventListener('click', () => { document.getElementById('royalBook').dataset.mobileFace = 'right'; });
+
+        document.getElementById('btnToggleMute').addEventListener('click', () => { isMuted = !isMuted; renderAll(); });
+        document.getElementById('btnShowerBlessings').addEventListener('click', triggerBlessingShower);
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        if (isUrlGuestMode) document.body.classList.add('guest-view');
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        renderCeremonyEditor();
+        renderTeamInquiries();
+        bindUi();
+        seedAmbientParticles();
+        setStagePhase(Number(state.tier) >= 850 ? 'envelope' : 'closed');
+        animateParticles();
+        if (Number(state.tier) >= 9500) runCurtainRevealIfVip();
+      });
+    })();
+  </script>
+</body>
+</html>
